@@ -1,22 +1,184 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="otono" data-fondo="otono">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desbordamiento – Justicia IV: Beneficios de la paciencia</title>
+<title>Desbordamiento – Mi Verdadero Ser: Rompe con la Religiosidad y Entra en un Nuevo Nivel</title>
 <style>
-:root{--red:#B5603A;--deep:#141414;--gold:#D96A3A;--cream:#F8F9FB;--ink:#1A1A1A}
+/* ═══════════════════════════════════════════════════════════════════
+   PARTE 1 · AJUSTES GENERALES  →  tamaño de la diapositiva y colores
+   (Es lo primero que cambias para darle otro aspecto a la presentación)
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+ /* ── TAMAÑO / PROPORCIÓN de la diapositiva ──
+    --w y --h son la proporción ancho:alto. Ejemplos:
+      16 y 9   → pantallas y proyectores modernos (la actual)
+      4 y 3    → proyectores antiguos o pantalla más "cuadrada"
+      16 y 10  → portátiles Mac
+      1 y 1    → cuadrada (redes sociales)
+      9 y 16   → vertical (móvil); con cosas muy anchas (4 tarjetas…) puede no caber
+    Todos los tamaños de letra están en "cqw" (= % del ancho de la diapositiva),
+    así que al cambiar la proporción el texto se adapta solo.
+    OJO: el botón ⬇ "Descargar PowerPoint" siempre genera el .pptx en 16:9. */
+ --w:16; --h:9;
+
+ 
+
+ /* ── COLORES (siempre en formato #RRGGBB) ── */
+ --red:#A6452A;   /* COLOR PRINCIPAL: títulos, botones, tarjetas              */
+ --gold:#C98B4B;  /* ACENTO: líneas, bordes, detalles                         */
+ --cream:#FAF5F0; /* FONDO de las diapositivas claras                         */
+ --ink:#1C1411;   /* TEXTO sobre fondo claro                                  */
+ --deep:#1A1412;  /* FONDO de las diapositivas oscuras (las de dark:true)     */
+ --soft:#E3A06B;  /* ACENTO sobre fondo oscuro (palabras destacadas)          */
+
+ /* ── OTRAS PALETAS: copia las 6 líneas de color de una de estas y pégalas arriba ──
+    ROJO + DORADO + CREMA (clásica):
+      --red:#B3121F; --gold:#C9962B; --cream:#FFFBF2; --ink:#3A0A0E; --deep:#8E0F1A; --soft:#F3D27A;
+    AZUL + DORADO (elegante):
+      --red:#1F3A6B; --gold:#C9A24A; --cream:#F7F9FC; --ink:#10203A; --deep:#0B1F3A; --soft:#E0B04A;
+    VERDE + CREMA (natural, esperanza/crecimiento):
+      --red:#2F6B4F; --gold:#B8963E; --cream:#FBF9F2; --ink:#1B2B22; --deep:#143323; --soft:#D9C27A;
+    MORADO + DORADO (adoración):
+      --red:#5B2A86; --gold:#D4A017; --cream:#FAF7FD; --ink:#22112F; --deep:#2A1245; --soft:#F0CF6B;
+    NEGRO + BLANCO + ROJO (moderna, jóvenes):
+      --red:#D32F2F; --gold:#111111; --cream:#FFFFFF; --ink:#111111; --deep:#0D0D0D; --soft:#FF6B6B;
+    Los colores de las "parejas" de los ejercicios de unir están en la lista MC (en la PARTE 3). */
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ELEGIR TEMA DE COLOR Y FONDO (sin copiar colores a mano)
+   En la línea 2 de este archivo está:   <html lang="es" data-tema="roca" data-fondo="circulos">
+   · data-tema  = la paleta de colores   (cambia "roca" por otro nombre de esta lista)
+   · data-fondo = el dibujo del fondo    (cambia "circulos" por otro nombre de la lista de fondos)
+   Los colores de cada tema están pensados para ir juntos (principal + acento + fondos + texto).
+
+   TEMAS:
+     roca          terracota y negro (los colores de La Roca) ← el actual
+     clasico       rojo + dorado + crema
+     azul          azul marino + dorado
+     verde         verde bosque + crema
+     morado        morado + dorado (adoración)
+     moderno       negro + blanco + rojo (jóvenes)
+     navidad       rojo + verde oscuro + dorado
+     semana-santa  morado oscuro + dorado + blanco (luz de la resurrección)
+     otono         naranja quemado + mostaza + marrón
+     verano        turquesa + amarillo sol + azul profundo
+     primavera     verde fresco + rosa
+     atardecer     naranja + ámbar + granate
+     oceano        azul + turquesa
+     fuego         rojo vivo + naranja (Pentecostés, Espíritu Santo)
+     paloma        azul cielo suave + dorado pálido (paz, serenidad)
+     rosa          rosa frambuesa + dorado (amor, mujeres, familia)
+     noche         añil + dorado (adoración, vigilias)
+     bosque        verde oliva + dorado apagado (creación, estudio bíblico)
+     oro           mostaza + marrón miel (cosecha, ofrenda, gratitud)
+     grafito       gris carbón + bronce (sobrio, elegante, predicaciones)
+     vino          granate + dorado (Santa Cena, pacto)
+     celeste       azul claro + amarillo sol (niños, fresco, alegre)
+     coral         coral + turquesa (jóvenes, energía)
+
+   FONDOS (dibujo grande semitransparente de las esquinas):
+     circulos      círculo suave (el actual)
+     navidad       copo de nieve + árbol
+     semana-santa  rayos de luz de la resurrección + cruz vacía
+     otono         hojas
+     verano        sol + olas
+     primavera     flores
+     llama         llama (fuego del Espíritu)
+     estrellas     estrellas
+     espiritu      paloma + llama (Pentecostés, Espíritu Santo)
+     paz           rama de olivo + paloma
+     amor          corazones
+     palabra       Biblia abierta + vela (lámpara a mis pies es tu palabra)
+     bautismo      gota + ondas de agua
+     cosecha       espiga de trigo + hojas
+     esperanza     ancla + estrella
+     pesca         peces (pescadores de hombres)
+     rey           corona + estrella
+     noche         luna + estrellas (vigilias, noche de adoración)
+     cielo         nubes + sol
+     belen         estrella de Belén de cuatro puntas (Navidad, alternativa a "navidad")
+     roca          montes + piedras (Roca firme)
+     puntos        puntos + zigzag (juvenil, geométrico)
+     ninguno       sin dibujo
+
+   COMBINACIONES QUE FUNCIONAN BIEN:
+     Navidad ............ data-tema="navidad"       data-fondo="navidad"
+     Semana Santa ....... data-tema="semana-santa"  data-fondo="semana-santa"   (cruz vacía y luz: enfoque evangélico, la resurrección)
+     Otoño .............. data-tema="otono"         data-fondo="otono"
+     Verano ............. data-tema="verano"        data-fondo="verano"
+     Primavera .......... data-tema="primavera"     data-fondo="primavera"
+     Pentecostés/Espíritu data-tema="atardecer"     data-fondo="llama"
+     Alabanza/adoración . data-tema="morado"        data-fondo="estrellas"
+     Jóvenes ............ data-tema="moderno"       data-fondo="ninguno"
+     Pentecostés (alt.) . data-tema="atardecer"     data-fondo="espiritu"
+     Bautismos .......... data-tema="oceano"        data-fondo="bautismo"
+     Amor / familia ..... data-tema="clasico"       data-fondo="amor"
+     Estudio bíblico .... data-tema="azul"          data-fondo="palabra"
+     Cosecha / ofrenda .. data-tema="otono"         data-fondo="cosecha"
+     Esperanza .......... data-tema="azul"          data-fondo="esperanza"
+     Noche de adoración . data-tema="morado"        data-fondo="noche"
+     Evangelismo ........ data-tema="oceano"        data-fondo="pesca"
+     Paz / Domingo de Ramos data-tema="verde"       data-fondo="paz"
+     Rey / Reino ........ data-tema="clasico"       data-fondo="rey"
+     Navidad (alt.) ..... data-tema="navidad"       data-fondo="belen"
+     La Roca ............ data-tema="roca"          data-fondo="roca"
+     Pentecostés (fuego)  data-tema="fuego"         data-fondo="espiritu"
+     Mujeres / amor ..... data-tema="rosa"          data-fondo="amor"
+     Santa Cena ......... data-tema="vino"          data-fondo="paz"
+     Niños .............. data-tema="celeste"       data-fondo="cielo"
+     Jóvenes (energía) .. data-tema="coral"         data-fondo="puntos"
+     Predicación sobria . data-tema="grafito"       data-fondo="ninguno"
+     Ofrenda / gratitud . data-tema="oro"           data-fondo="cosecha"
+     Creación / Palabra . data-tema="bosque"        data-fondo="palabra"
+     Vigilia ............ data-tema="noche"         data-fondo="noche"
+     Serenidad .......... data-tema="paloma"        data-fondo="paz"
+     Juventud (alt.) .... data-tema="moderno"       data-fondo="puntos"
+   También puedes cambiar el dibujo de UNA sola diapositiva con  fondo:'navidad'  dentro de su bloque.
+   ═══════════════════════════════════════════════════════════════════ */
+:root[data-tema="clasico"]{--red:#B3121F;--gold:#C9962B;--cream:#FFFBF2;--ink:#3A0A0E;--deep:#8E0F1A;--soft:#F3D27A}
+:root[data-tema="azul"]{--red:#1F3A6B;--gold:#C9A24A;--cream:#F7F9FC;--ink:#10203A;--deep:#0B1F3A;--soft:#E0B04A}
+:root[data-tema="verde"]{--red:#2F6B4F;--gold:#B8963E;--cream:#FBF9F2;--ink:#1B2B22;--deep:#143323;--soft:#D9C27A}
+:root[data-tema="morado"]{--red:#5B2A86;--gold:#D4A017;--cream:#FAF7FD;--ink:#22112F;--deep:#2A1245;--soft:#F0CF6B}
+:root[data-tema="moderno"]{--red:#D32F2F;--gold:#111111;--cream:#FFFFFF;--ink:#111111;--deep:#0D0D0D;--soft:#FF6B6B}
+:root[data-tema="navidad"]{--red:#B0262B;--gold:#C9A24A;--cream:#FBF7F0;--ink:#1F2A22;--deep:#14412E;--soft:#E8C766}
+:root[data-tema="semana-santa"]{--red:#5B3A8C;--gold:#D4A63C;--cream:#FFFDF7;--ink:#241A33;--deep:#2C1A4D;--soft:#F3D98B}
+:root[data-tema="otono"]{--red:#B5532A;--gold:#D9892B;--cream:#FBF4EA;--ink:#3A2A1E;--deep:#4A2C17;--soft:#EDB36A}
+:root[data-tema="verano"]{--red:#0E7C86;--gold:#F2A900;--cream:#F7FDFD;--ink:#0F2A33;--deep:#0A3C4A;--soft:#FFD166}
+:root[data-tema="primavera"]{--red:#3E8E5A;--gold:#E07A9B;--cream:#FBFDF8;--ink:#1E2B22;--deep:#1F4D35;--soft:#F6B8CB}
+:root[data-tema="atardecer"]{--red:#C2410C;--gold:#F59E0B;--cream:#FFF8F0;--ink:#3B1D0C;--deep:#431407;--soft:#FCD34D}
+:root[data-tema="oceano"]{--red:#1D4E89;--gold:#00A6A6;--cream:#F4F9FC;--ink:#0B2239;--deep:#0A2540;--soft:#7FD6D6}
+:root[data-tema="roca"]{--red:#A6452A;--gold:#C98B4B;--cream:#FAF5F0;--ink:#1C1411;--deep:#1A1412;--soft:#E3A06B}
+:root[data-tema="fuego"]{--red:#C62828;--gold:#FF8F00;--cream:#FFF8F1;--ink:#3B0D0D;--deep:#4A0E0E;--soft:#FFB74D}
+:root[data-tema="paloma"]{--red:#3F7098;--gold:#C9B26B;--cream:#F8FBFD;--ink:#1B2A38;--deep:#1C3A57;--soft:#BBD6EA}
+:root[data-tema="rosa"]{--red:#B83A64;--gold:#D4A24C;--cream:#FFF7F9;--ink:#3A1423;--deep:#4A1630;--soft:#F4B6C9}
+:root[data-tema="noche"]{--red:#4B4FA8;--gold:#E3B341;--cream:#F6F7FD;--ink:#151736;--deep:#0F1238;--soft:#F2D27A}
+:root[data-tema="bosque"]{--red:#55702F;--gold:#C2A14B;--cream:#F8F8EF;--ink:#20281A;--deep:#243318;--soft:#D8CC85}
+:root[data-tema="oro"]{--red:#8C5A0F;--gold:#E0A526;--cream:#FFFAEB;--ink:#33250A;--deep:#4A3306;--soft:#F5CF6B}
+:root[data-tema="grafito"]{--red:#374151;--gold:#B08D57;--cream:#F8F8F7;--ink:#1A1D22;--deep:#14171C;--soft:#D9B98A}
+:root[data-tema="vino"]{--red:#7A1F3D;--gold:#C8A25C;--cream:#FBF6F4;--ink:#2E0F19;--deep:#3A0F20;--soft:#E5C58A}
+:root[data-tema="celeste"]{--red:#2677AE;--gold:#F0B429;--cream:#F5FAFE;--ink:#12303F;--deep:#12476B;--soft:#FFD97A}
+:root[data-tema="coral"]{--red:#D9482B;--gold:#17A8A6;--cream:#FFFDF9;--ink:#1D2B2E;--deep:#12343B;--soft:#7FE0DC}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PARTE 3 · DISEÑO Y MOTOR  →  normalmente NO hace falta tocar nada de aquí.
+   Si quieres cambiar el tamaño de algún texto: están en "cqw" (3 = más grande, 2 = más pequeño).
+   Las zonas de abajo: estilos de cada tipo de diapositiva
+   ═══════════════════════════════════════════════════════════════════ */
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#F8F9FB;transition:background .2s;overflow:hidden;font-family:Calibri,Segoe UI,Arial,sans-serif}
+html,body{height:100%;background:var(--cream);transition:background .2s;overflow:hidden;font-family:Calibri,Segoe UI,Arial,sans-serif}
 body{display:grid;place-items:center}
-body.dark,body.dark html{background:#141414}
-body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(min(100vw,177.78vh)*.012);background:linear-gradient(90deg,var(--red),var(--gold));z-index:0}
-body.dark::before{background:linear-gradient(90deg,var(--gold),#E8956B,var(--gold))}
-#stage{container-type:size;width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;background:var(--cream);z-index:1}
+body.dark{background:var(--deep)}
+#stage{container-type:size;width:min(100vw,100vh*var(--w)/var(--h));aspect-ratio:var(--w)/var(--h);position:relative;background:var(--cream);z-index:1}
 .slide{position:absolute;inset:-1px;display:none;flex-direction:column;align-items:center;justify-content:center;padding:6cqw 7cqw;text-align:center;background:var(--cream);color:var(--ink)}
 .slide.on{display:flex}
 
-.slide::after{content:"";position:absolute;right:-9cqw;top:-12cqw;width:30cqw;height:30cqw;border-radius:50%;background:var(--gold);opacity:.13}
+.slide::after{content:"";position:absolute;right:-7cqw;top:-9cqw;width:30cqw;height:30cqw;background:var(--gold);opacity:.14;-webkit-mask:var(--d1) center/contain no-repeat;mask:var(--d1) center/contain no-repeat;pointer-events:none}
+.slide::before{content:"";display:none;position:absolute;left:-4cqw;bottom:-5cqw;width:22cqw;height:22cqw;background:var(--gold);opacity:.12;-webkit-mask:var(--d2) center/contain no-repeat;mask:var(--d2) center/contain no-repeat;pointer-events:none}
+.slide.d2::before{display:block}
+.slide.nf::before,.slide.nf::after{display:none!important}
+.dark::after,.dark::before{background:var(--soft)}
 .slide.dark{background:var(--deep);color:#fff}
 
 .slide>*{position:relative;z-index:1}
@@ -26,20 +188,20 @@ h2{font-family:Georgia,serif;font-size:4cqw;color:var(--red);letter-spacing:.3cq
 .dark h2{color:var(--gold)}
 h3{font-size:2.6cqw;color:var(--gold);letter-spacing:.6cqw;margin-bottom:2cqw}
 .bar{display:block;width:16cqw;height:.6cqw;background:var(--gold);margin:2.4cqw auto}
-.sub{font-size:3cqw;color:var(--ink);letter-spacing:.2cqw}.dark .sub{color:#EDE3DC}
+.sub{font-size:3cqw;color:var(--ink);letter-spacing:.2cqw}.dark .sub{color:var(--cream)}
 .ic{font-size:7cqw;line-height:1;margin-bottom:1.5cqw}
 .q{font-family:Georgia,serif;font-weight:bold;font-size:3.6cqw;line-height:1.3;color:var(--ink);max-width:80cqw}
 .dark .q{color:#fff}
 .pill{display:inline-block;margin-top:3cqw;padding:1cqw 4cqw;border-radius:5cqw;background:var(--red);color:#fff;font-weight:bold;font-size:3cqw;letter-spacing:.4cqw}
 .dark .pill{background:var(--gold);color:var(--deep)}
-blockquote{font-family:Georgia,serif;font-style:italic;font-size:3.4cqw;line-height:1.45;text-align:left;border-left:.9cqw solid var(--gold);background:rgba(181,96,58,.08);padding:3cqw 4cqw;max-width:84cqw}
+blockquote{font-family:Georgia,serif;font-style:italic;font-size:3.4cqw;line-height:1.45;text-align:left;border-left:.9cqw solid var(--gold);background:color-mix(in srgb,var(--red) 8%,transparent);padding:3cqw 4cqw;max-width:84cqw}
 .big{font-family:Georgia,serif;font-weight:bold;font-size:6.2cqw;line-height:1.2;text-align:left;border-left:1cqw solid var(--gold);padding-left:3cqw}
 .txt{font-family:Georgia,serif;font-size:3.3cqw;line-height:1.45;max-width:82cqw}
 mark{background:none;color:var(--gold);font-weight:bold}
-.dark mark{color:#E8956B}
+.dark mark{color:var(--soft)}
 .grid{display:grid;gap:1.8cqw;width:100%}
 .g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
-.card{border:.25cqw solid var(--gold);background:rgba(181,96,58,.07);border-radius:1.2cqw;padding:2cqw 1.5cqw}
+.card{border:.25cqw solid var(--gold);background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:1.2cqw;padding:2cqw 1.5cqw}
 .card b{display:block;font-size:2.2cqw;letter-spacing:.2cqw;color:var(--red)}
 .card .n{font-family:Georgia,serif;font-size:4cqw;font-weight:bold;color:var(--gold)}
 .card .nm{font-size:2.8cqw;font-weight:bold;letter-spacing:.2cqw;color:var(--red)}
@@ -48,8 +210,8 @@ mark{background:none;color:var(--gold);font-weight:bold}
 .big2{font-family:Georgia,serif;font-size:3.6cqw;font-weight:bold;color:var(--red)}
 .rows{display:grid;grid-template-columns:27% 1fr;gap:.9cqw 1.5cqw;width:100%;margin-top:1.2cqw}
 .rows .l{background:var(--red);color:#fff;font-weight:bold;font-size:2.3cqw;letter-spacing:.2cqw;display:grid;place-items:center;padding:.6cqw}
-.rows .r{border:.2cqw solid var(--gold);background:rgba(217,106,58,.08);font-size:1.55cqw;line-height:1.3;text-align:left;padding:.7cqw 1.2cqw;display:flex;align-items:center}
-.frame{width:62cqw;height:30cqw;border:.4cqw dashed var(--gold);border-radius:1.5cqw;display:grid;place-items:center;font-size:9cqw;color:var(--red);overflow:hidden;background:rgba(217,106,58,.08)}
+.rows .r{border:.2cqw solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);font-size:1.55cqw;line-height:1.3;text-align:left;padding:.7cqw 1.2cqw;display:flex;align-items:center}
+.frame{width:62cqw;height:30cqw;border:.4cqw dashed var(--gold);border-radius:1.5cqw;display:grid;place-items:center;font-size:9cqw;color:var(--red);overflow:hidden;background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .frame iframe{width:100%;height:100%;border:0}
 .poster{width:100%;height:100%;background:#141414 center/cover;display:grid;place-items:center;cursor:pointer}
 .pl{width:11cqw;height:11cqw;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:5cqw;padding-left:.9cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);transition:.2s}
@@ -75,7 +237,7 @@ mark{background:none;color:var(--gold);font-weight:bold}
 .md{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:1.2cqw}
 .mc{cursor:pointer;border-radius:1cqw;transition:.2s;user-select:none;position:relative}
 .mn .mc{background:#3a3a3a;color:#fff;display:grid;place-items:center;font-weight:bold;font-size:2.3cqw;letter-spacing:.2cqw}
-.md .mc{border:.25cqw solid var(--gold);background:rgba(217,106,58,.07);font-size:1.75cqw;line-height:1.3;text-align:left;padding:.7cqw 1.3cqw;display:flex;align-items:center}
+.md .mc{border:.25cqw solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent);font-size:1.75cqw;line-height:1.3;text-align:left;padding:.7cqw 1.3cqw;display:flex;align-items:center}
 .mc.sel{outline:.5cqw solid var(--ink);outline-offset:.2cqw;transform:scale(1.03);z-index:2}
 .mc.done{cursor:default}
 .mn .mc.done{background:var(--c)}
@@ -87,6 +249,58 @@ mark{background:none;color:var(--gold);font-weight:bold}
 .tools{position:absolute;left:1cqw;bottom:1cqw;display:flex;gap:.6cqw;opacity:.35}
 .tools:hover{opacity:1}
 .tools button{width:3.4cqw;height:3.4cqw;border-radius:50%;border:.15cqw solid var(--gold);background:#fff;color:var(--red);font-size:1.8cqw;cursor:pointer}
+.flipg{display:grid;gap:1.6cqw;width:100%;flex:1;min-height:0}
+.fc{perspective:120cqw;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.open .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1.2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4cqw;text-align:center}
+.ff{background:var(--red);color:#fff;font-weight:bold;font-size:2.6cqw;letter-spacing:.2cqw}
+.ff small{font-size:4cqw;margin-bottom:.8cqw}
+.fb{background:#fff;color:var(--ink);border:.3cqw solid var(--gold);transform:rotateY(180deg);font-size:1.9cqw;line-height:1.3}
+.stp{width:100%;max-width:80cqw;text-align:left;display:flex;flex-direction:column;gap:1.8cqw;margin-top:2cqw}
+.st{display:flex;gap:2cqw;align-items:center;font-size:3.2cqw;font-weight:bold;opacity:0;transform:translateY(1.5cqw);transition:.4s}
+.st.show{opacity:1;transform:none}
+.st i{flex:none;width:5cqw;height:5cqw;border-radius:50%;background:var(--red);color:#fff;font-style:normal;display:grid;place-items:center;font-size:2.6cqw}
+.lkw{position:relative;display:grid;grid-template-columns:26cqw 1fr;column-gap:22cqw;width:100%;flex:1;min-height:0}
+.lkl,.lkr{display:grid;gap:1.2cqw}
+.lk{border-radius:1cqw;cursor:pointer;transition:.2s;user-select:none;position:relative;z-index:2}
+.lkl .lk{background:#3a3a3a;color:#fff;font-weight:bold;font-size:2.3cqw;letter-spacing:.2cqw;display:grid;place-items:center}
+.lkr .lk{border:.25cqw solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);font-size:1.9cqw;line-height:1.3;text-align:left;padding:.7cqw 1.3cqw;display:flex;align-items:center}
+.lk.sel{outline:.5cqw solid var(--ink);outline-offset:.2cqw;transform:scale(1.03)}
+.lk.done{cursor:default}
+.lkl .lk.done{background:var(--c)}
+.lkr .lk.done{border-color:var(--c);border-left-width:1.3cqw;background:color-mix(in srgb,var(--c) 20%,white)}
+.lk.bad{animation:sh .4s}
+.lks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.tcol{display:flex;flex-direction:column;align-items:center;width:100%}
+.withimg{flex-direction:row;gap:5cqw;text-align:left;justify-content:center}
+.withimg .tcol{align-items:flex-start;width:auto;flex:1}
+.withimg .bar{margin:2cqw 0}
+.withimg.imgl{flex-direction:row-reverse}
+.pic{width:38cqw;max-height:44cqw;object-fit:cover;border-radius:2cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3)}
+.titems{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6cqw;width:100%;max-width:84cqw;margin-top:3cqw}
+.titems.n1{grid-template-columns:1fr}.titems.n3{grid-template-columns:repeat(3,1fr)}
+.ti{display:flex;align-items:center;gap:1.6cqw;background:color-mix(in srgb,var(--red) 10%,transparent);border-left:.8cqw solid var(--gold);border-radius:1cqw;padding:1.5cqw 2cqw;text-align:left;font-size:2.5cqw;font-weight:bold}
+.ti b{flex:none;width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:2.2cqw}
+.rv{opacity:0;transform:translateY(1.5cqw);transition:.4s}.rv.show{opacity:1;transform:none}
+.fc.lock{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
+.fc.lock .ff::after{content:"🔒";font-size:2.6cqw;margin-top:.6cqw}
+.photo h1,.photo h2,.photo .q,.photo .sub,.photo .txt,.photo .vtext,.photo .big,.photo .at,.photo .ti{color:#fff}
+.photo .card,.photo .ti{background:rgba(255,255,255,.14)}
+.photo .card b,.photo .card .nm{color:#fff}
+.hd{background:var(--red);color:transparent;border-radius:.6cqw;cursor:pointer;padding:0 .6cqw;transition:.3s;user-select:none;font-style:normal}
+.hd.on{background:transparent;color:var(--red);font-weight:bold}
+.qz{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;width:88cqw;margin-top:1.6cqw}
+.qo{display:flex;gap:1.6cqw;align-items:center;text-align:left;border:.3cqw solid var(--gold);border-radius:1.2cqw;padding:1.6cqw 2cqw;font-size:2.6cqw;font-weight:bold;cursor:pointer;transition:.2s;background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.qo b{flex:none;width:4.4cqw;height:4.4cqw;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:2.4cqw}
+.qo.good{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.qo.good b{background:#fff;color:#2E7D4F}
+.qo.no{opacity:.4;background:#c9c9c9;text-decoration:line-through}
+.qo.bad{animation:sh .4s}
+.qn{margin-top:2cqw;font-size:2.4cqw;opacity:0;transition:.5s;max-width:80cqw}
+.qn.show{opacity:1}
+.tm{font-family:Georgia,serif;font-weight:bold;font-size:17cqw;line-height:1;color:var(--red);margin:1cqw 0;cursor:pointer}
+.tm.end{animation:sh .5s 3;color:#c62828}
 #ui{position:fixed;right:10px;bottom:10px;display:flex;gap:6px;opacity:.25;transition:.2s;z-index:9}
 #ui:hover{opacity:1}
 #ui button{background:var(--red);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font:600 14px Calibri,Arial;cursor:pointer}
@@ -104,35 +318,246 @@ mark{background:none;color:var(--gold);font-weight:bold}
 </div>
 
 <script>
-/* =====================================================================
-   EDITA AQUÍ TODOS LOS TEXTOS. El diseño se genera solo a partir de esto.
-   dark:true = fondo rojo.   hi = palabras que se resaltan en dorado.
-   ===================================================================== */
-const YOUTUBE_URL = "https://www.youtube.com/watch?v=Chpi9b-FHuM"; // Pega aquí el enlace de YouTube de la alabanza (diapositiva 5)
+/* ═══════════════════════════════════════════════════════════════════
+   PARTE 2 · TUS DIAPOSITIVAS  →  aquí cambias los textos cada vez.
+   Cada línea {t:'…'} es UNA diapositiva y el orden es el de la lista.
+   · dark:true  = diapositiva con fondo oscuro.     · hi = palabras que se resaltan.
+   · Para añadir una: copia una línea parecida y cambia los textos.
+   OPCIONES EXTRA (se escriben DENTRO de las llaves { } de la diapositiva):
+     dark:true              fondo oscuro.
+     fondo:'navidad'        cambia el dibujo de ESA diapositiva (circulos, navidad, semana-santa, otono,
+                            verano, primavera, llama, estrellas, espiritu, paz, amor, palabra, bautismo, cosecha,
+                            esperanza, pesca, rey, noche, cielo, belen, roca, puntos, ninguno). El general está en la línea 2 (data-fondo).
+     bgImage:'foto.jpg'     foto de fondo a pantalla completa · overlay:.5 = oscuridad de la capa (de 0 a 1).
+   SOLO EN LAS DE TIPO 'title':
+     image:'imagen.png'     imagen al lado del texto (imagePos:'left' para ponerla a la izquierda).
+     items:['A','B','C','D']  hasta 4 opciones debajo del título. Si borras esta línea, desaparecen.
+                            reveal:true  → salen una a una con → o espacio.
+   SOLO EN LAS DE TIPO 'question':
+     panels:[{icon:'⏱', name:'OPCIÓN A', sub:'texto'}, …]  de 2 a 4 alternativas bajo la pregunta
+                            (si las borras, la pregunta queda sola). reveal:true  → salen una a una.
+   SOLO EN LAS DE TIPO 'flip' (cartas):
+     sequential:true        cada carta queda bloqueada 🔒 hasta voltear la anterior.
+   IMÁGENES: sube el archivo (por ejemplo imagen.png) al MISMO repositorio de GitHub y a la MISMA carpeta
+             que index.html, y escribe su nombre exacto (mayúsculas y minúsculas incluidas).
+   · Todos los tipos disponibles (con un ejemplo comentado de cada uno) están en
+     PLANTILLA_Presentacion.html → PARTE 2.
+   ═══════════════════════════════════════════════════════════════════ */
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=We9t45tn8wA&list=RDWe9t45tn8wA&start_radio=1"; // ← enlace de YouTube de la alabanza 
 
 const SLIDES = [
- {t:'title', title:'BIENVENIDA', icon:'♥', dark:true},
- {t:'title', title:'VISIÓN', icon:'👁',
+ /* ━━ DIAPOSITIVA 1 · BIENVENIDA ━━
+    AHORA:   Título solo, fondo oscuro, icono ♥.
+    CAMBIA:  title · icon (otro emoji) · quita dark:true para fondo claro.
+    ALTERNATIVA A) CON UNA IMAGEN: sube imagen.png a GitHub (misma carpeta que index.html) y pega esto — pega esto en su lugar:
+        {t:'title', title:'BIENVENIDA', icon:'♥', dark:true, image:'imagen.png'},
+    ALTERNATIVA B) con subtítulo — pega esto en su lugar:
+        {t:'title', title:'BIENVENIDA', sub:'Nos alegra que estés aquí', icon:'♥', dark:true},
+    ALTERNATIVA C) con un mensaje largo debajo — pega esto en su lugar:
+        {t:'title', title:'BIENVENIDA', icon:'♥', text:`Escribe aquí un saludo o un anuncio breve.`},
+ */
+
+{t:'title', title:'BIENVENIDA', icon:'♥', dark:false, image:'imagen.png'},
+
+ /* ━━ DIAPOSITIVA 2 · VISIÓN ━━
+    AHORA:   Título con el texto de la visión debajo (text).
+    CAMBIA:  text = la visión (entre comillas invertidas ` `, admite varias líneas).
+    ALTERNATIVA A) frase grande de impacto — pega esto en su lugar:
+        {t:'big', text:'ESCRIBE AQUÍ LA VISIÓN EN UNA FRASE.', dark:true},
+    ALTERNATIVA B) pilares que van apareciendo con → — pega esto en su lugar:
+        {t:'steps', title:'VISIÓN', items:['Pilar uno','Pilar dos','Pilar tres']},
+    ALTERNATIVA C) con imagen — pega esto en su lugar:
+        {t:'title', title:'VISIÓN', icon:'👁', image:'vision.png', text:`Texto de la visión.`},
+ */
+
+{t:'title', title:'VISIÓN', icon:'👁',
   text:`Somos una iglesia en movimiento con una visión pastoral relacional, que vivimos la misión en fe, esperanza y amor a las naciones, para que todos sean pastoreados y que ninguno se pierda, siendo, haciendo, equipando y plantando discípulos a tráves de las relaciones en células de amistad. Esta es nuestra visión y propósito.`}, 
- {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲'},
+ 
+
+{t:'title', title:'LAS 5 Ps', icon:'🖐️', items:[{icon:'📢',text:'Predicar'},{icon:'🐑',text:'Pastorear'},{icon:'🛠️',text:'Preparar'},{icon:'🌱',text:'Plantar'},{icon:'🎯',text:'Propósito'}], reveal:true},  
+
+/* 
+    AHORA:   Título solo (sin opciones).
+    CAMBIA:  Añade items para mostrar las reglas; si no pones items, solo sale el título.
+    ALTERNATIVA A) con 4 opciones VISIBLES a la vez — pega esto en su lugar:
+        {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:['Regla 1','Regla 2','Regla 3','Regla 4']},
+    ALTERNATIVA B) con 4 opciones que APARECEN UNA A UNA (→) — pega esto en su lugar:
+        {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:['Regla 1','Regla 2','Regla 3','Regla 4'], reveal:true},
+    ALTERNATIVA C) opciones con su propio icono — pega esto en su lugar:
+        {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:[{icon:'🤫',text:'Escucha'},{icon:'🙋',text:'Participa'},{icon:'🤝',text:'Respeta'},{icon:'😊',text:'Disfruta'}]},
+ */
+
+    {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:[{icon:'🤫',text:'Confidencialidad'},{icon:'✝️',text:'Cristo en el Centro'},{icon:'🤝',text:'Supervisión Mutua'},{icon:'🔮',text:'Transparencia'}]},
+
+ /* ━━ DIAPOSITIVA 4 · ROMPEHIELOS ━━
+    AHORA:   Título solo.
+    CAMBIA:  icon.
+    ALTERNATIVA A) como pregunta para el grupo — pega esto en su lugar:
+        {t:'question', icon:'😊', q:'Escribe aquí la pregunta rompehielos.', badge:'COMPARTE'},
+    ALTERNATIVA B) retos en cartas: se desbloquea una cuando voltean la anterior — pega esto en su lugar:
+        {t:'flip', title:'ROMPEHIELOS', sequential:true, cols:3, cards:[{icon:'❓',front:'RETO 1',back:'Texto'},{icon:'❓',front:'RETO 2',back:'Texto'},{icon:'❓',front:'RETO 3',back:'Texto'}]},
+    ALTERNATIVA C) con cuenta atrás — pega esto en su lugar:
+        {t:'timer', title:'ROMPEHIELOS', minutes:2, text:'Cuéntale a tu compañero…'},
+ */
+
  {t:'title', title:'ROMPEHIELOS', icon:'😊'},
+
+ /* ━━ DIAPOSITIVA 5 · ALABANZA ━━
+    AHORA:   Botón de play que reproduce el vídeo dentro de la diapositiva.
+    CAMBIA:  El enlace está arriba, en YOUTUBE_URL.
+    ALTERNATIVA A) sin vídeo (solo rótulo) — pega esto en su lugar:
+        {t:'title', title:'ALABANZA', icon:'🎶', dark:true},
+ */
+
  {t:'praise', title:'ALABANZA'},
- {t:'title', title:'DESBORDAMIENTO', sub:'JUSTICIA IV: BENEFICIOS DE LA PACIENCIA', icon:'🌱', dark:true},
- {t:'fe', title:'DECLARACIÓN DE FE', dark:true,
-  text:'«Declaro que mi boca está el poder de la vida y la muerte. Hablo la palabra de vida y no de muerte, de sanidad no de enfermedad, de riqueza no de pobreza, de bendición no de maldición, de conquista de los territorios porque en boca hay un milagro. Amén».',
-  hi:['vida','sanidad','riqueza','bendición','conquista']},
- {t:'reading', ref:'HEBREOS 10:35-36', speak:'LEE EN VOZ ALTA'},
- {t:'verse', ref:'HEBREOS 10:35-36',
-  text:'No perdáis, pues, vuestra confianza, que tiene grande galardón; porque os es necesaria la paciencia, para que habiendo hecho la voluntad de Dios, obtengáis la promesa.'},
- {t:'question', icon:'🕊', q:'¿Por qué son necesarias la fe y la paciencia para alcanzar las promesas de Dios?', badge:'EXPLICA'},
- {t:'cronos', q:'¿Qué diferencia hay entre el tiempo Cronos y el tiempo Kairós, y cómo nos ayuda la paciencia a esperar el tiempo de Dios?', badge:'COMENTA',
-  a:{icon:'⏱', name:'CRONOS', sub:'Tiempo cronológico'}, b:{icon:'☀', name:'KAIRÓS', sub:'Tiempo oportuno de Dios'}},
- {t:'question', icon:'★', q:'Comparte un testimonio de algo que esperaste con paciencia, sin rendirte, y que finalmente viste dar fruto en tu vida.'},
- {t:'six', title:'LA PACIENCIA DESARROLLA SEIS BENEFICIOS EN NUESTRA VIDA',
-  items:['UNCIÓN','HUMILDAD','SABIDURÍA','REVELACIÓN','FAVOR','GRACIA']},
- {t:'reading', ref:'ISAÍAS 10:27'},
- {t:'verse', ref:'ISAÍAS 10:27',
-  text:'Y acontecerá en aquel día, que su carga será quitada de tu hombro, y su yugo de tu cuello, y el yugo se pudrirá a causa de la unción.'},
+
+ /* ━━ DIAPOSITIVA 6 · TEMA ━━
+    AHORA:   Título + subtítulo, fondo oscuro.
+    CAMBIA:  title · sub · icon.
+    ALTERNATIVA A) con imagen del tema — pega esto en su lugar:
+        {t:'title', title:'DESBORDAMIENTO', sub:'Justicia IV', icon:'🌱', dark:true, image:'tema.png'},
+    ALTERNATIVA B) frase grande — pega esto en su lugar:
+        {t:'big', text:'DESBORDAMIENTO', dark:true},
+ */
+
+ {t:'title', title:'DESBORDAMIENTO', sub:'MI VERDADERO SER: ROMPE CON LA RELIGIOSIDAD Y ENTRA EN UN NUEVO NIVEL', icon:'🌱', dark:true},
+
+ /* ━━ DIAPOSITIVA 7 · DECLARACIÓN DE FE ━━
+    AHORA:   Texto con palabras destacadas en color.
+    CAMBIA:  text · hi (palabras destacadas).
+    ALTERNATIVA A) con etiquetas debajo — pega esto en su lugar:
+        {t:'declare', title:'DECLARACIÓN DE FE', dark:true, text:`«Tu declaración».`, hi:['palabra1'], chips:['PALABRA1','PALABRA2']},
+ */
+ 
+ {t:'fe', title:'1 .- LA VOCACIÓN:', dark:true, text:'Mi primera identidad es ser HIJO de DIOS', hi:['primera','identidad','HIJO','DIOS']},
+  
+ /* ━━ DIAPOSITIVA 8 · LECTURA BÍBLICA (1.ª) ━━
+    AHORA:   Anuncia el pasaje + botón LEE EN VOZ ALTA.
+    CAMBIA:  ref · speak (bórralo y desaparece).
+    ALTERNATIVA A) sin botón — pega esto en su lugar:
+        {t:'reading', ref:'HEBREOS 10:35-36'},
+ */
+
+ {t:'reading', ref:'1º TIMOTEO 4:8', speak:'LEE EN VOZ ALTA'},
+
+ /* ━━ DIAPOSITIVA 9 · TEXTO BÍBLICO (1.ª) ━━
+    AHORA:   Versículo completo.
+    CAMBIA:  ref · text.
+    ALTERNATIVA A) DINÁMICA: palabras TAPADAS que se descubren al tocarlas — pega esto en su lugar:
+        {t:'verse', ref:'HEBREOS 10:35-36', text:'No perdáis, pues, vuestra confianza, que tiene grande galardón; porque os es necesaria la paciencia…', hide:['confianza','paciencia']},
+    ALTERNATIVA B) palabras clave resaltadas — pega esto en su lugar:
+        {t:'fe', title:'HEBREOS 10:35-36', text:`Texto…`, hi:['confianza','paciencia']},
+ */
+
+ {t:'verse', ref:'1º TIMOTEO 4:8 RVR', text:'«porque el ejercicio corporal para poco es provechoso, pero la piedad para todo aprovecha, pues tiene promesa de esta vida presente, y de la venidera» '},
+
+ /* ━━ DIAPOSITIVA 10 · PREGUNTA 1 ━━
+    AHORA:   Pregunta con etiqueta EXPLICA.
+    CAMBIA:  q · badge · icon.
+    ALTERNATIVA A) pregunta CON alternativas (paneles) — pega esto en su lugar:
+        {t:'question', icon:'🕊', q:'¿Por qué son necesarias…?', badge:'EXPLICA', panels:[{icon:'🙏',name:'FE',sub:'Tu texto'},{icon:'⏳',name:'PACIENCIA',sub:'Tu texto'}]},
+    ALTERNATIVA B) paneles que aparecen uno a uno (→) — pega esto en su lugar:
+        {t:'question', icon:'🕊', q:'¿Por qué…?', panels:[{icon:'🙏',name:'FE'},{icon:'⏳',name:'PACIENCIA'}], reveal:true},
+    ALTERNATIVA C) TEST de opciones (acierta o falla) — pega esto en su lugar:
+        {t:'quiz', q:'¿Qué necesitamos para alcanzar la promesa?', options:['Prisa','Paciencia','Suerte'], correct:1, note:'Hebreos 10:36'},
+    ALTERNATIVA D) cartas en secuencia (se habilita la siguiente al voltear la anterior) — pega esto en su lugar:
+        {t:'flip', title:'FE Y PACIENCIA', sequential:true, cols:2, cards:[{front:'¿POR QUÉ LA FE?',back:'Respuesta'},{front:'¿POR QUÉ LA PACIENCIA?',back:'Respuesta'}]},
+ */
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, 
+    cards:[{icon:'❓',front:'',back:'¿Qué significa que tu primera vocación es ser hijo de Dios?. Explica'},
+    {icon:'❓',front:'',back:'¿Cómo puedes manifestar tu identidad como hijo de Dios en tu familia, trabajo y relaciones? Comparte'},
+    {icon:'❓',front:'',back:'¿Cómo puedes convertir tu profesión o tu entorno habitual en un campo de misión? Comparte'}]},
+
+// {t:'question', icon:'🕊', q:'¿Por qué son necesarias la fe y la paciencia para alcanzar las promesas de Dios?', badge:'EXPLICA'},
+ /* ━━ DIAPOSITIVA 11 · CRONOS Y KAIRÓS ━━
+    AHORA:   Dos paneles para comparar.
+    CAMBIA:  q · a y b · badge.
+    ALTERNATIVA A) cartas que se voltean — pega esto en su lugar:
+        {t:'flip', title:'CRONOS Y KAIRÓS', cols:2, cards:[{icon:'⏱',front:'CRONOS',back:'Tiempo cronológico'},{icon:'☀',front:'KAIRÓS',back:'Tiempo oportuno de Dios'}]},
+    ALTERNATIVA B) unir con flechas — pega esto en su lugar:
+        {t:'link', title:'UNE CADA TIEMPO', pairs:[{n:'CRONOS',d:'Tiempo cronológico'},{n:'KAIRÓS',d:'Tiempo oportuno de Dios'}], order:[1,0]},
+    ALTERNATIVA C) como pregunta con paneles — pega esto en su lugar:
+        {t:'question', q:'¿Qué diferencia hay…?', badge:'COMENTA', panels:[{icon:'⏱',name:'CRONOS',sub:'Cronológico'},{icon:'☀',name:'KAIRÓS',sub:'Oportuno'}]},
+ */
+{t:'declare', title:'', dark:true, text:'«PRIMERO SOY HIJO DE DIOS. Mi identidad no está determinada por lo que hago, sino por quién soy en Dios.»',
+  hi:['primero','hijo','dios','identidad', 'hago', 'soy', 'dios'], chips:[] },
+
+// {t:'cronos', q:'¿Qué diferencia hay entre el tiempo Cronos y el tiempo Kairós, y cómo nos ayuda la paciencia a esperar el tiempo de Dios?', badge:'COMENTA', a:{icon:'⏱', name:'CRONOS', sub:'Tiempo cronológico'}, b:{icon:'☀', name:'KAIRÓS', sub:'Tiempo oportuno de Dios'}},
+ /* ━━ DIAPOSITIVA 12 · TESTIMONIO ━━
+    AHORA:   Pregunta sin etiqueta, con ★.
+    CAMBIA:  q · badge opcional.
+    ALTERNATIVA A) con etiqueta — pega esto en su lugar:
+        {t:'question', icon:'★', q:'Comparte un testimonio…', badge:'COMPARTE'},
+    ALTERNATIVA B) con cuenta atrás para compartir — pega esto en su lugar:
+        {t:'timer', title:'Comparte tu testimonio', minutes:3, text:'Algo que esperaste con paciencia y dio fruto.'},
+    ALTERNATIVA C) con una foto — pega esto en su lugar:
+        {t:'image', title:'TESTIMONIOS', img:'testimonio.png', caption:'Escribe aquí una frase'},
+ */
+
+ {t:'fe', title:'2 .- LA TRANSFORMACIÓN:', dark:true, text:'Rompiendo con la religiosidad', hi:['Transformación','rompiendo','Religiosidad']},
+
+ //{t:'question', icon:'★', q:'Comparte un testimonio de algo que esperaste con paciencia, sin rendirte, y que finalmente viste dar fruto en tu vida.'},
+ /* ━━ DIAPOSITIVA 13 · LOS SEIS BENEFICIOS ━━
+    AHORA:   Seis cuadros numerados.
+    CAMBIA:  title · items.
+    ALTERNATIVA A) cartas en secuencia: nombre → explicación — pega esto en su lugar:
+        {t:'flip', title:'LOS SEIS BENEFICIOS', sequential:true, cols:3, cards:[{front:'UNCIÓN',back:'Explicación'},{front:'HUMILDAD',back:'Explicación'},{front:'SABIDURÍA',back:'Explicación'}]},
+    ALTERNATIVA B) uno a uno — pega esto en su lugar:
+        {t:'steps', title:'LOS BENEFICIOS', items:['UNCIÓN','HUMILDAD','SABIDURÍA','REVELACIÓN','FAVOR']},
+ */
+ //{t:'six', title:'LA PACIENCIA DESARROLLA SEIS BENEFICIOS EN NUESTRA VIDA',items:['UNCIÓN','HUMILDAD','SABIDURÍA','REVELACIÓN','FAVOR','GRACIA']},
+ /* ━━ DIAPOSITIVA 14 · LECTURA BÍBLICA (2.ª) ━━
+    AHORA:   Anuncia el pasaje.
+    CAMBIA:  ref.
+    ALTERNATIVA A) con botón de lectura — pega esto en su lugar:
+        {t:'reading', ref:'ISAÍAS 10:27', speak:'LEE EN VOZ ALTA'},
+ */
+
+{t:'reading', ref:['Romanos 12:2', '1ª Corintios 6:12'], speak:'LEE EN VOZ ALTA'}, 
+
+/* 
+    AHORA:   Versículo completo.
+    CAMBIA:  ref · text.
+    ALTERNATIVA A) palabras TAPADAS — pega esto en su lugar:
+        {t:'verse', ref:'ISAÍAS 10:27', text:'Y acontecerá en aquel día, que su carga será quitada de tu hombro…', hide:['yugo','unción']},
+ */
+
+ {t:'verse', verses:[
+  {ref:'Romanos 12:2 RVR', text:'«No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento, para que comprobéis cuál sea la buena voluntad de Dios, agradable y perfecta.»'},
+  {ref:'1ª Corintios 6:12 RVR', text:'«Todas las cosas me son lícitas, mas no todas convienen; todas las cosas me son lícitas, mas yo no me dejaré dominar de ninguna.»'}
+]},
+
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, 
+    cards:[{icon:'❓',front:'',back:'¿Qué diferencia existe entre vivir bajo la religiosidad y experimentar una verdadera transformación?. Explica'},
+    {icon:'❓',front:'',back:'¿Cómo pueden llegar a dominarte las tradiciones familiares, las supersticiones o determinados hábitos? Explica'},
+    {icon:'❓',front:'',back:'Comparte un testimonio de cómo la renovación de tu mente mediante la Palabra de Dios ha transformado alguna área de tu vida'}]},
+
+{t:'declare', title:'', dark:true, text:'«SI NO CAMBIA MI MANERA DE PENSAR, NO CAMBIARÁ MI MANERA DE VIVIR. Disfruto de mi libertar en Cristo y no me dejaré dominar por ninguna cosa.»',
+    hi:['NO','MANERA','PENSAR','VIVIR', 'libertar', 'Cristo', 'dominar'], chips:[] },
+
+{t:'fe', title:'3 .- LA RESPONSIABILIDAD Y EL DAR:', dark:true, text:'De recibir a ser de bendición', hi:['recibir','ser','bendición']},
+
+{t:'reading', ref:'EFESIOS 4:28', speak:'LEE EN VOZ ALTA'},
+
+{t:'verse', ref:'EFESIOS 4:28 RVR', text:'«El que hurtaba, no hurte más, sino trabaje, haciendo con sus manos lo que es bueno, para que tenga qué compartir con el que padece necesidad» '},
+
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, 
+    cards:[{icon:'❓',front:'',back:'¿Qué relación existe entre la prosperidad, el trabajo y nuestra responsabilidad personal?. Explica'},
+    {icon:'❓',front:'',back:'¿Cómo puedes pasar de una mentalidad centrada en recibir a una mentalidad centrada en dar? Comparte'},
+    {icon:'❓',front:'',back:'¿Cómo puedes dar lo mejor de ti cuando acudes a tu célula, a las celebraciones o cuando te relacionas con otras personas? Explica'}]},
+
+{t:'declare', title:'', dark:true, text:'«MI SITUACIÓN ACTUAL NO DETERMINA MI FUTURO. La bendición de Dios no sustituye mi responsabilidad; me capacita para desarrollarla»',
+  hi:['SITUACIÓN','FUTURO','bendición','responsabilidad', 'capacita', 'desarrollarla'], chips:[] },    
+
+ /* ━━ DIAPOSITIVA 16 · ASOCIACIÓN ━━
+    AHORA:   Ejercicio de unir tocando concepto y definición.
+    CAMBIA:  pairs · order.
+    ALTERNATIVA A) con FLECHAS (cambia 'assoc' por 'link', definiciones cortas) — pega esto en su lugar:
+        {t:'link', title:'UNE CADA BENEFICIO', pairs:[{n:'UNCIÓN',d:'Poder del Espíritu'},{n:'HUMILDAD',d:'Dejarse enseñar'},{n:'SABIDURÍA',d:'Entendimiento'}], order:[2,0,1]},
+    ALTERNATIVA B) cartas — pega esto en su lugar:
+        {t:'flip', title:'DEFINICIONES', cols:3, cards:[{front:'UNCIÓN',back:'Definición'},{front:'HUMILDAD',back:'Definición'},{front:'SABIDURÍA',back:'Definición'}]},
+ */
+/*
  {t:'assoc', title:'LOS BENEFICIOS QUE DESARROLLA LA PACIENCIA EN NUESTRA VIDA',
   pairs:[ // cada beneficio con SU definición
    {n:'UNCIÓN', d:'Es el poder del Espíritu Santo que nos capacita para obedecer a Dios y romper yugos, temores, ataduras y limitaciones que no podemos vencer con nuestras fuerzas.'},
@@ -142,38 +567,110 @@ const SLIDES = [
    {n:'FAVOR', d:'Es el poder y la capacidad que Dios da cuando lo necesitamos para cumplir su voluntad.'},
    {n:'GRACIA', d:'Es la influencia divina de Dios en nuestro corazón, que nos ayuda a obedecer, confiar en sus tiempos y recibir lo que no podemos conseguir por nuestros propios méritos.'}],
   order:[2,3,5,0,1,4]}, // orden en que se muestran las definiciones (aleatorio): números = posición en "pairs"
+ */
+  /* ━━ DIAPOSITIVA 17 · CUATRO MANERAS ━━
+    AHORA:   4 tarjetas con icono + COMENTA.
+    CAMBIA:  q · items · badge.
+    ALTERNATIVA A) cartas en secuencia — pega esto en su lugar:
+        {t:'flip', title:'CUATRO MANERAS', sequential:true, cols:2, cards:[{icon:'👑',front:'HONRANDO A DIOS',back:'Explicación'},{icon:'🕊',front:'ESCUCHANDO',back:'Explicación'}]},
+    ALTERNATIVA B) aparecen una a una — pega esto en su lugar:
+        {t:'steps', title:'CUATRO MANERAS', items:['Honrando a Dios','Escuchando al Espíritu','Conociendo los beneficios','Conociendo la Palabra']},
+ */
+/*
  {t:'four', q:'Las cuatro maneras sencillas de desarrollar sabiduría y cómo podemos practicarlas cada día. ¿Cómo podemos hacerlo?', badge:'COMENTA',
   items:[
    {icon:'👑', h:'HONRANDO A DIOS', d:'Valorando y obedeciendo sus principios y consejos.'},
    {icon:'🕊', h:'ESCUCHANDO AL ESPÍRITU SANTO', d:'Prestando atención a su dirección en nuestro interior.'},
    {icon:'🌱', h:'CONOCIENDO LOS BENEFICIOS DE PRACTICAR LA PALABRA', d:'Confiando que Dios no miente y que obedecer su Palabra produce buenos resultados.'},
    {icon:'📖', h:'CONOCIENDO LA PALABRA', d:'Escuchándola y guardándola en el corazón, no solamente memorizándola.'}]},
- {t:'big', text:'LA PACIENCIA NOS HACE FUERTES Y CONSTANTES.', dark:true},
- {t:'reading', ref:'JUAN 5:19'},
- {t:'verse', ref:'JUAN 5:19',
+*/ 
+/* ━━ DIAPOSITIVA 18 · PRINCIPIO ━━
+    AHORA:   Frase grande, fondo oscuro.
+    CAMBIA:  text.
+    ALTERNATIVA A) con palabras resaltadas — pega esto en su lugar:
+        {t:'fe', title:'PRINCIPIO', dark:true, text:`La paciencia nos hace fuertes y constantes.`, hi:['fuertes','constantes']},
+ */
+ //{t:'big', text:'LA PACIENCIA NOS HACE FUERTES Y CONSTANTES.', dark:true},
+ /* ━━ DIAPOSITIVA 19 · LECTURA BÍBLICA (3.ª) ━━
+    AHORA:   Anuncia el pasaje.
+    CAMBIA:  ref.
+    ALTERNATIVA A) con botón — pega esto en su lugar:
+        {t:'reading', ref:'JUAN 5:19', speak:'LEE EN VOZ ALTA'},
+ */
+ //{t:'reading', ref:'JUAN 5:19'},
+ /* ━━ DIAPOSITIVA 20 · TEXTO BÍBLICO (3.ª) ━━
+    AHORA:   Versículo completo.
+    CAMBIA:  ref · text.
+    ALTERNATIVA A) palabras TAPADAS — pega esto en su lugar:
+        {t:'verse', ref:'JUAN 5:19', text:'…No puede el Hijo hacer nada por sí mismo, sino lo que ve hacer al Padre…', hide:['Hijo','Padre']},
+ */
+ /*{t:'verse', ref:'JUAN 5:19',
   text:'Respondió entonces Jesús, y les dijo: De cierto, de cierto os digo: No puede el Hijo hacer nada por sí mismo, sino lo que ve hacer al Padre; porque todo lo que el Padre hace, también lo hace el Hijo igualmente.'},
- {t:'question', icon:'🤝', q:'¿Por qué es importante rodearnos de personas de fe y paciencia, y cómo podemos vencer el desaliento y la frustración?', badge:'EXPLICA Y COMENTA'},
- {t:'declare', title:'DECLARA', dark:true,
-  text:'«Creo, hablo y actúo según lo que Dios ha dicho. Dios forma en mí un carácter sólido, maduro y perseverante. Recibo unción, humildad, sabiduría, revelación, favor y gracia. Amén».',
-  hi:['Creo','hablo','actúo','carácter', 'maduro', 'perseverante'],
-  chips:['CREO','HABLO','ACTÚO','CARÁCTER','MADUREZ','PERSEVERANCIA']},
+ /* ━━ DIAPOSITIVA 21 · PREGUNTA 2 ━━
+    AHORA:   Pregunta con EXPLICA Y COMENTA.
+    CAMBIA:  q · badge · icon.
+    ALTERNATIVA A) cartas en secuencia — pega esto en su lugar:
+        {t:'flip', title:'REFLEXIONAMOS', sequential:true, cols:2, cards:[{front:'¿POR QUÉ ES IMPORTANTE RODEARNOS DE PERSONAS DE FE?',back:'Comentamos'},{front:'¿CÓMO VENCEMOS EL DESALIENTO?',back:'Comentamos'}]},
+    ALTERNATIVA B) con cuenta atrás en grupos — pega esto en su lugar:
+        {t:'timer', title:'Habla con tu grupo', minutes:3},
+ */
+ //{t:'question', icon:'🤝', q:'¿Por qué es importante rodearnos de personas de fe y paciencia, y cómo podemos vencer el desaliento y la frustración?', badge:'EXPLICA Y COMENTA'},
+ /* ━━ DIAPOSITIVA 22 · DECLARA ━━
+    AHORA:   Declaración con etiquetas.
+    CAMBIA:  text · hi · chips.
+    ALTERNATIVA A) sin etiquetas — pega esto en su lugar:
+        {t:'fe', title:'DECLARA', dark:true, text:`«Tu declaración».`, hi:['Creo','hablo','actúo']},
+ */
+{t:'declare', title:'DECLARA', dark:true,
+  text:'«Soy hijo de Dios, renuevo mi mentalidad, rompo con la religiosidad y no me dejaré dominar por ninguna cosa, porque mi situación actual no determina mi futuro. Asumo mi responsabilidad, practico la Palabra y desarrollo mi capacidad de prosperar, dar, servir, alcanzar personas y multiplicarme, en el nombre de Jesús. Amén».',
+  hi:[],
+  chips:[]},
+ /* ━━ DIAPOSITIVA 23 · OFRENDA ━━
+    AHORA:   Título solo, fondo oscuro.
+    CAMBIA:  icon.
+    ALTERNATIVA A) con imagen o mensaje — pega esto en su lugar:
+        {t:'title', title:'OFRENDA', icon:'🤲', dark:true, text:`Un versículo o agradecimiento.`, image:'ofrenda.png'},
+ */
  {t:'title', title:'OFRENDA', icon:'🤲', dark:true},
+ /* ━━ DIAPOSITIVA 24 · INVITACIÓN ━━
+    AHORA:   Mensaje + frase + botón.
+    CAMBIA:  title · sub · badge.
+    ALTERNATIVA A) solo frase grande — pega esto en su lugar:
+        {t:'big', text:'TRAE A UNA PERSONA AL PRÓXIMO ENCUENTRO.', dark:true},
+ */
  {t:'invite', icon:'👥', title:'No te olvides de traer una persona al siguiente encuentro.', sub:'Una invitación puede cambiar una vida.', badge:'¿A QUIÉN VAS A INVITAR?'},
+ /* ━━ DIAPOSITIVA 25 · PICOTEO ━━
+    AHORA:   Título solo.
+    CAMBIA:  icon.
+    ALTERNATIVA A) con aviso y fondo distinto SOLO en esta diapositiva — pega esto en su lugar:
+        {t:'title', title:'PICOTEO', icon:'🍴', dark:true, text:`Al terminar nos quedamos a compartir.`, fondo:'estrellas'},
+ */
  {t:'title', title:'PICOTEO', icon:'🍴', dark:true}
 ];
-/* ===================== FIN DE LA ZONA EDITABLE ===================== */
+
+/* ═══════════════════════════════════════════════════════════════════
+   PARTE 3 · MOTOR  →  dibuja las diapositivas, la navegación, los ejercicios y la descarga a PowerPoint.
+   NO hace falta tocar nada de aquí hacia abajo.
+   ═══════════════════════════════════════════════════════════════════ */
+
 
 const hi=(t,w=[])=>w.length?t.replace(new RegExp('('+w.join('|')+')','gi'),'<mark>$1</mark>'):t;
 const R={
- title:s=>`<div class="ic">${s.icon||''}</div><h1>${s.title}</h1><i class="bar"></i>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.text?`<p class="vtext">${s.text}</p>`:''}`,
- verse:s=>`<h2>${s.ref}</h2><blockquote>${s.text}</blockquote>`,
- reading:s=>`<h3>LECTURA BÍBLICA</h3><h1>${s.ref}</h1><i class="bar"></i>${s.speak?`<div class="pill">🔊 ${s.speak}</div>`:''}`,
- question:s=>`<div class="ic">${s.icon||''}</div><p class="q">${s.q}</p>${s.badge?`<div class="pill">${s.badge}</div>`:''}`,
+ title:s=>`<div class="tcol"><div class="ic">${s.icon||''}</div><h1>${s.title}</h1><i class="bar"></i>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.text?`<p class="vtext">${s.text}</p>`:''}${s.items?`<div class="titems n${s.items.length}">${s.items.map((t,i)=>`<div class="ti${s.reveal?' rv':''}"><b>${t.icon||i+1}</b><span>${t.text||t}</span></div>`).join('')}</div>`:''}</div>${s.image?`<img class="pic" src="${s.image}" alt="">`:''}`,
+ verse:s=>{const vs=s.verses||[s],n=vs.length;return vs.map(v=>`<h2${n>1?` style="font-size:${n>2?2.6:3}cqw;margin-bottom:1cqw"`:''}>${v.ref}</h2><blockquote${n>1?` style="font-size:${n>2?2.1:2.5}cqw;padding:1.6cqw 3cqw;margin-bottom:2cqw"`:''}>${v.hide?hideW(v.text,v.hide):v.text}</blockquote>`).join('')+(vs.some(v=>v.hide)?`<div class="tools"><button onclick="hdAll(0)" title="Tapar">↺</button><button onclick="hdAll(1)" title="Mostrar">✓</button></div>`:'')},
+ reading:s=>{const r=[].concat(s.ref);return `<h3>LECTURA BÍBLICA</h3>${r.map(x=>`<h1${r.length>1?` style="font-size:${r.length>2?4.6:5.6}cqw;margin:.8cqw 0"`:''}>${x}</h1>`).join('')}<i class="bar"></i>${s.speak?`<div class="pill">🔊 ${s.speak}</div>`:''}`},
+ question:s=>`<div class="ic">${s.icon||''}</div><p class="q"${s.panels?' style="font-size:3.1cqw"':''}>${s.q}</p>${s.panels?`<div class="grid" style="grid-template-columns:repeat(${s.panels.length},1fr);width:86%;margin-top:3cqw">${s.panels.map(p=>`<div class="card${s.reveal?' rv':''}"><div class="ic">${p.icon||''}</div><div class="nm">${p.name}</div>${p.sub?`<p style="font-size:2.1cqw">${p.sub}</p>`:''}</div>`).join('')}</div>`:''}${s.badge?`<div class="pill">${s.badge}</div>`:''}`,
  cronos:s=>`<p class="q" style="font-size:2.9cqw">${s.q}</p><div class="grid g2" style="margin-top:3cqw;width:80%">${[s.a,s.b].map(p=>`<div class="card"><div class="ic">${p.icon}</div><div class="nm">${p.name}</div><p style="font-size:2.3cqw">${p.sub}</p></div>`).join('')}</div><div class="pill">${s.badge}</div>`,
  six:s=>`<h2 style="font-size:3.4cqw;max-width:80cqw">${s.title}</h2><div class="grid g3" style="width:84%">${s.items.map((n,i)=>`<div class="card"><div class="n">${i+1}</div><div class="nm">${n}</div></div>`).join('')}</div>`,
- assoc:s=>`<h2 class="at">${s.title}</h2><div class="match"><div class="mn">${s.pairs.map((x,i)=>`<div class="mc" data-k="n" data-i="${i}">${x.n}</div>`).join('')}</div><div class="md">${s.order.map(i=>`<div class="mc" data-k="d" data-i="${i}">${s.pairs[i].d}</div>`).join('')}</div></div><div class="tools"><button onclick="mReset()" title="Reiniciar" aria-label="Reiniciar">↺</button><button onclick="mReveal()" title="Mostrar respuestas" aria-label="Mostrar respuestas">✓</button></div>`,
- four:s=>`<p class="q">${s.q}</p><div class="grid g4">${s.items.map(i=>`<div class="card"><div class="ic">${i.icon}</div><b>${i.h}</b><p>${i.d}</p></div>`).join('')}</div><div class="pill">${s.badge}</div>`,
+ assoc:s=>`<h2 class="at">${s.title}</h2><div class="match"><div class="mn" style="grid-template-rows:repeat(${s.pairs.length},1fr)">${s.pairs.map((x,i)=>`<div class="mc" data-k="n" data-i="${i}">${x.n}</div>`).join('')}</div><div class="md" style="grid-template-rows:repeat(${Math.ceil(s.pairs.length/2)},1fr)">${s.order.map(i=>`<div class="mc" data-k="d" data-i="${i}">${s.pairs[i].d}</div>`).join('')}</div></div><div class="tools"><button onclick="mReset()" title="Reiniciar" aria-label="Reiniciar">↺</button><button onclick="mReveal()" title="Mostrar respuestas" aria-label="Mostrar respuestas">✓</button></div>`,
+ four:s=>`<p class="q">${s.q}</p><div class="grid g4" style="grid-template-columns:repeat(${s.items.length},1fr)">${s.items.map(i=>`<div class="card"><div class="ic">${i.icon}</div><b>${i.h}</b><p>${i.d}</p></div>`).join('')}</div><div class="pill">${s.badge}</div>`,
  invite:s=>`<div class="ic">${s.icon||''}</div><h1 style="font-size:5.2cqw;max-width:84cqw;line-height:1.2;letter-spacing:.1cqw">${s.title}</h1><i class="bar"></i><p class="sub" style="font-style:italic">${s.sub}</p><div class="pill">${s.badge}</div>`,
+ link:s=>`<h2 class="at">${s.title}</h2><div class="lkw"><div class="lkl" style="grid-template-rows:repeat(${s.pairs.length},1fr)">${s.pairs.map((x,i)=>`<div class="lk" data-i="${i}">${x.n}</div>`).join('')}</div><div class="lkr" style="grid-template-rows:repeat(${s.pairs.length},1fr)">${s.order.map(i=>`<div class="lk" data-i="${i}">${s.pairs[i].d}</div>`).join('')}</div><svg class="lks"></svg></div><div class="tools"><button onclick="lkReset()" title="Reiniciar">↺</button><button onclick="lkReveal()" title="Mostrar respuestas">✓</button></div>`,
+ flip:s=>{const n=s.cards.length,c=s.cols||(n<=4?2:3),r=Math.ceil(n/c);return `<h2 class="at">${s.title}</h2><div class="flipg" ${s.sequential?'data-seq="1" ':''}style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${s.cards.map((k,i)=>`<div class="fc${s.sequential&&i>0?' lock':''}"><div class="fi"><div class="ff">${k.icon?`<small>${k.icon}</small>`:''}${k.front}</div><div class="fb">${k.back}</div></div></div>`).join('')}</div><div class="tools"><button onclick="flipAll(0)" title="Tapar todas">↺</button><button onclick="flipAll(1)" title="Mostrar todas">✓</button></div>`},
+ steps:s=>`<h2 style="font-size:4cqw">${s.title}</h2><div class="stp">${s.items.map((t,i)=>`<div class="st"><i>${i+1}</i><span>${t}</span></div>`).join('')}</div>`,
+ quiz:s=>`<h2 class="at" style="font-size:3.4cqw;max-width:86cqw">${s.q}</h2><div class="qz">${s.options.map((o,i)=>`<div class="qo" data-ok="${i===s.correct?1:0}"><b>${'ABCDEFGH'[i]}</b><span>${o}</span></div>`).join('')}</div>${s.note?`<p class="qn">${s.note}</p>`:''}<div class="tools"><button onclick="qzReset()" title="Reiniciar">↺</button></div>`,
+ timer:s=>`<h2 style="font-size:4cqw">${s.title}</h2><div class="tm" data-s="${(s.minutes||0)*60+(s.seconds||0)}">${Math.floor(((s.minutes||0)*60+(s.seconds||0))/60)}:${String(((s.minutes||0)*60+(s.seconds||0))%60).padStart(2,'0')}</div><div class="pill tmb" style="cursor:pointer">▶ EMPEZAR</div>${s.text?`<p class="sub" style="margin-top:2cqw">${s.text}</p>`:''}`,
+ image:s=>`${s.title?`<h2 style="font-size:3.6cqw;margin-bottom:1.4cqw">${s.title}</h2>`:''}<img class="pic" style="width:auto;max-width:86cqw;max-height:${s.title?36:46}cqw;object-fit:contain" src="${s.img||s.image}" onerror="this.remove()">${s.caption?`<p class="sub" style="margin-top:1.4cqw">${s.caption}</p>`:''}`,
  big:s=>`<div class="big">${s.text}</div>`,
  fe:s=>`<h2>${s.title}</h2><p class="txt">${hi(s.text,s.hi)}</p>`,
  declare:s=>`<h2 style="font-size:5cqw">${s.title}</h2><p class="txt" style="font-size:3.8cqw">${hi(s.text,s.hi)}</p><div class="chips">${s.chips.map(c=>`<span>${c}</span>`).join('')}</div>`,
@@ -181,23 +678,118 @@ const R={
    return `<h2 style="font-size:5cqw">${s.title}</h2><div class="frame" id="yt">${m?`<div class="poster" data-id="${m[1]}" style="background-image:url(https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg)"><span class="pl">▶</span></div>`:'▶'}</div>`}
 };
 const stage=document.getElementById('stage');
-SLIDES.forEach((s,i)=>{const e=document.createElement('section');e.className='slide'+(s.dark?' dark':'')+(s.t==='four'||s.t==='assoc'?' tight':'')+(s.t==='title'&&s.text?' vt':'');e.innerHTML=R[s.t](s);stage.appendChild(e)});
+/* ── Dibujos de fondo (esquina superior derecha = [0], esquina inferior izquierda = [1]). Son SVG sencillos. ── */
+const S=i=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+i+'</svg>';
+const SW=(w,i)=>'<g fill="none" stroke="#000" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round">'+i+'</g>';
+const SOL=S('<circle cx="50" cy="50" r="17"/>'+SW(5,'<path d="M50 8V21M50 79V92M8 50H21M79 50H92M20 20L29 29M71 71L80 80M80 20L71 29M29 71L20 80"/>'));
+const HOJA=S(SW(5,'<path d="M50 6C86 26 92 66 50 96C8 66 14 26 50 6Z"/><path d="M50 20V96M50 50L72 36M50 66L74 52M50 50L28 36M50 66L26 52"/>'));
+const ESTRELLA=S('<polygon points="50,4 61,36 96,36 68,57 79,92 50,71 21,92 32,57 4,36 39,36"/>');
+const LLAMA=S('<path d="M50 4C58 22 80 36 80 62C80 82 66 96 50 96C34 96 20 82 20 62C20 48 28 40 34 30C36 40 42 44 46 44C44 30 46 16 50 4Z"/>');
+const FLOR=S(SW(4,'<circle cx="50" cy="22" r="17"/><circle cx="77" cy="42" r="17"/><circle cx="67" cy="74" r="17"/><circle cx="33" cy="74" r="17"/><circle cx="23" cy="42" r="17"/>')+'<circle cx="50" cy="52" r="10"/>');
+/* ── Nuevos dibujos (mismo estilo que navidad: formas sencillas, una sola tinta) ── */
+const PALOMA=S('<ellipse cx="48" cy="62" rx="28" ry="13" transform="rotate(-12 48 62)"/><circle cx="78" cy="46" r="10"/><polygon points="86,43 98,49 86,53"/><polygon points="26,68 2,84 6,62"/><path d="M62 56C58 30 38 12 8 8C18 30 28 50 42 66Z"/>');
+const CORAZON=S('<path d="M50 92C12 62 4 36 20 20C34 6 46 16 50 28C54 16 66 6 80 20C96 36 88 62 50 92Z"/>');
+const CORONA=S('<path d="M8 74L14 26L34 50L50 18L66 50L86 26L92 74Z"/><rect x="8" y="80" width="84" height="12" rx="3"/>');
+const BIBLIA=S('<path d="M46 26C34 14 18 14 6 20V80C18 74 34 76 46 88Z"/><path d="M54 26C66 14 82 14 94 20V80C82 74 66 76 54 88Z"/>');
+const GOTA=S('<path d="M50 6C50 6 18 44 18 64A32 32 0 0 0 82 64C82 44 50 6 50 6Z"/>');
+const ONDAS=S(SW(5,'<circle cx="50" cy="50" r="8"/><circle cx="50" cy="50" r="21"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="45"/>'));
+const TRIGO=S(SW(4,'<path d="M50 96V30"/>')+'<ellipse cx="50" cy="16" rx="7" ry="13"/><ellipse cx="35" cy="34" rx="7" ry="14" transform="rotate(-32 35 34)"/><ellipse cx="65" cy="34" rx="7" ry="14" transform="rotate(32 65 34)"/><ellipse cx="35" cy="56" rx="7" ry="14" transform="rotate(-32 35 56)"/><ellipse cx="65" cy="56" rx="7" ry="14" transform="rotate(32 65 56)"/><ellipse cx="35" cy="78" rx="7" ry="14" transform="rotate(-32 35 78)"/><ellipse cx="65" cy="78" rx="7" ry="14" transform="rotate(32 65 78)"/>');
+const ANCLA=S(SW(6,'<circle cx="50" cy="16" r="9"/><path d="M50 25V90M32 40H68M14 62C16 82 34 92 50 92C66 92 84 82 86 62M14 62L6 72M14 62L22 72M86 62L78 72M86 62L94 72"/>'));
+const PEZ=S('<path d="M4 50C24 22 56 22 78 50C56 78 24 78 4 50Z"/><polygon points="74,50 96,28 96,72"/>');
+const VELA=S('<rect x="36" y="50" width="28" height="44" rx="3"/><path d="M50 6C58 18 64 26 64 36A14 14 0 0 1 36 36C36 26 42 18 50 6Z"/>');
+const NUBE=S('<circle cx="30" cy="60" r="20"/><circle cx="54" cy="44" r="26"/><circle cx="76" cy="62" r="18"/><rect x="12" y="60" width="78" height="22" rx="11"/>');
+const LUNA=S('<path d="M60 6A44 44 0 1 0 94 68A36 36 0 1 1 60 6Z"/>');
+const BELEN=S('<path d="M50 2L58 42L98 50L58 58L50 98L42 58L2 50L42 42Z"/>');
+const MONTES=S('<polygon points="2,94 34,28 52,60 66,40 98,94"/>');
+const ROCAS=S('<ellipse cx="32" cy="72" rx="28" ry="20"/><ellipse cx="74" cy="78" rx="22" ry="16"/><ellipse cx="54" cy="42" rx="22" ry="18"/>');
+const OLIVO=S('<path d="M14 92L86 14" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/><ellipse cx="26" cy="67" rx="6" ry="13" transform="rotate(1 26 67)"/><ellipse cx="38" cy="78" rx="6" ry="13" transform="rotate(85 38 78)"/><ellipse cx="39" cy="53" rx="6" ry="13" transform="rotate(1 39 53)"/><ellipse cx="51" cy="64" rx="6" ry="13" transform="rotate(85 51 64)"/><ellipse cx="52" cy="39" rx="6" ry="13" transform="rotate(1 52 39)"/><ellipse cx="64" cy="50" rx="6" ry="13" transform="rotate(85 64 50)"/><ellipse cx="65" cy="25" rx="6" ry="13" transform="rotate(1 65 25)"/><ellipse cx="77" cy="36" rx="6" ry="13" transform="rotate(85 77 36)"/><ellipse cx="77" cy="14" rx="6" ry="10" transform="rotate(1 77 14)"/><ellipse cx="87" cy="22" rx="6" ry="10" transform="rotate(85 87 22)"/>');
+const PUNTOS=S([14,38,62,86].map(y=>[14,38,62,86].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="6"/>').join('')).join(''));
+const ZIGZAG=S(SW(8,'<path d="M4 20L24 4L44 20L64 4L84 20M4 52L24 36L44 52L64 36L84 52M4 84L24 68L44 84L64 68L84 84"/>'));
+const FONDOS={
+ circulos:[S('<circle cx="50" cy="50" r="50"/>'),null],
+ navidad:[S(SW(4,'<path d="M50 4V96M10 27L90 73M10 73L90 27"/><path d="M50 18L40 8M50 18L60 8M50 82L40 92M50 82L60 92M17 39L30 42M17 39L21 27M83 61L70 58M83 61L79 73M17 61L30 58M17 61L21 73M83 39L70 42M83 39L79 27"/>')),S('<polygon points="50,4 74,38 62,38 86,70 56,70 56,96 44,96 44,70 14,70 38,38 26,38"/>')],
+ 'semana-santa':[SOL,S('<rect x="42" y="4" width="16" height="92" rx="3"/><rect x="16" y="26" width="68" height="16" rx="3"/>')],
+ otono:[HOJA,HOJA],
+ verano:[SOL,S(SW(6,'<path d="M4 38Q18 22 32 38T60 38T88 38"/><path d="M4 62Q18 46 32 62T60 62T88 62"/><path d="M4 86Q18 70 32 86T60 86T88 86"/>'))],
+ primavera:[FLOR,FLOR],
+ llama:[LLAMA,LLAMA],
+ estrellas:[ESTRELLA,ESTRELLA],
+ espiritu:[PALOMA,LLAMA],
+ paz:[OLIVO,PALOMA],
+ amor:[CORAZON,CORAZON],
+ palabra:[BIBLIA,VELA],
+ bautismo:[GOTA,ONDAS],
+ cosecha:[TRIGO,HOJA],
+ esperanza:[ANCLA,ESTRELLA],
+ pesca:[PEZ,PEZ],
+ rey:[CORONA,ESTRELLA],
+ noche:[LUNA,ESTRELLA],
+ cielo:[NUBE,SOL],
+ belen:[BELEN,BELEN],
+ roca:[MONTES,ROCAS],
+ puntos:[PUNTOS,ZIGZAG],
+ ninguno:null
+};
+function setFondo(el,n){const f=FONDOS[n]===undefined?FONDOS.circulos:FONDOS[n];el.classList.remove('nf','d2');if(!f){el.classList.add('nf');return}
+ el.style.setProperty('--d1','url("data:image/svg+xml,'+encodeURIComponent(f[0])+'")');
+ if(f[1]){el.style.setProperty('--d2','url("data:image/svg+xml,'+encodeURIComponent(f[1])+'")');el.classList.add('d2')}}
+SLIDES.forEach((s,i)=>{const e=document.createElement('section');e.className='slide'+(s.dark?' dark':'')+(['four','assoc','link','flip','quiz'].includes(s.t)?' tight':'')+(s.t==='title'&&(s.text||s.items)?' vt':'')+(s.image?(s.imagePos==='left'?' withimg imgl':' withimg'):'');e.innerHTML=R[s.t](s);setFondo(e,s.fondo||document.documentElement.dataset.fondo||'circulos');if(s.bgImage){const o=s.overlay===undefined?.5:s.overlay;e.classList.add('photo');e.style.backgroundImage=`linear-gradient(rgba(0,0,0,${o}),rgba(0,0,0,${o})),url("${s.bgImage}")`;e.style.backgroundSize='cover';e.style.backgroundPosition='center'}stage.appendChild(e)});
 const els=[...stage.children];let cur=0;
 function show(n){cur=Math.max(0,Math.min(els.length-1,n));els.forEach((e,i)=>e.classList.toggle('on',i===cur));
-  document.body.classList.toggle('dark',!!SLIDES[cur].dark);document.documentElement.style.background=SLIDES[cur].dark?'#141414':'#F8F9FB';
-  document.getElementById('cnt').textContent=(cur+1)+' / '+els.length;history.replaceState(null,'','#'+(cur+1))}
-function go(d){show(cur+d)}
+  document.body.classList.toggle('dark',!!SLIDES[cur].dark);document.documentElement.style.background=getComputedStyle(document.documentElement).getPropertyValue(SLIDES[cur].dark?'--deep':'--cream');
+  document.getElementById('cnt').textContent=(cur+1)+' / '+els.length;history.replaceState(null,'','#'+(cur+1));setTimeout(()=>document.querySelectorAll('.lkw').forEach(lkDraw),60)}
+function go(d){const sec=els[cur];
+ if(d>0){const n=sec.querySelector('.st:not(.show),.rv:not(.show)');if(n){n.classList.add('show');return}}   // tipo "steps": cada avance muestra el siguiente punto
+ else{const v=[...sec.querySelectorAll('.st.show,.rv.show')];if(v.length){v[v.length-1].classList.remove('show');return}}
+ show(cur+d)}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 addEventListener('keydown',e=>{
  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}
  else if(e.key==='Home')show(0);else if(e.key==='End')show(els.length-1);
  else if(e.key==='f'||e.key==='F')fs()});
-const MC=['#B5603A','#2F2F2F','#C98A1B','#5E7A5E','#8C4A2F','#4A6FA5'];
-const mDone=x=>{x.classList.remove('sel');x.classList.add('done');x.style.setProperty('--c',MC[x.dataset.i])};
+/* Colores de las parejas en los ejercicios de unir (assoc y link). Puedes añadir o cambiar. */
+const MC=['#B5603A','#2F2F2F','#C98A1B','#5E7A5E','#8C4A2F','#4A6FA5','#7A3E8E','#1E8C93'];
+function flipAll(v){document.querySelectorAll('.slide.on .flipg').forEach(g=>{const q=g.dataset.seq;[...g.children].forEach((x,i)=>{x.classList.toggle('open',!!v);x.classList.toggle('lock',!v&&!!q&&i>0)})})}
+function hideW(t,w){return t.replace(new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'),'<span class="hd">$1</span>')}
+function hdAll(v){document.querySelectorAll('.slide.on .hd').forEach(x=>x.classList.toggle('on',!!v))}
+function qzReset(){document.querySelectorAll('.slide.on .qo').forEach(x=>x.classList.remove('good','no','bad'));document.querySelectorAll('.slide.on .qz').forEach(x=>x.classList.remove('fin'));document.querySelectorAll('.slide.on .qn').forEach(x=>x.classList.remove('show'))}
+const tmFmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function tmBeep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+function tmToggle(b){const d=b.closest('.slide').querySelector('.tm');
+ if(d.__i){clearInterval(d.__i);d.__i=0;b.textContent='▶ SEGUIR';return}
+ if(d.__r===undefined||d.__r<=0)d.__r=+d.dataset.s;
+ b.textContent='⏸ PAUSA';d.classList.remove('end');
+ d.__i=setInterval(()=>{d.__r--;d.textContent=tmFmt(Math.max(0,d.__r));if(d.__r<=0){clearInterval(d.__i);d.__i=0;b.textContent='↺ OTRA VEZ';d.classList.add('end');tmBeep()}},1000)}
+function tmReset(d){clearInterval(d.__i);d.__i=0;d.__r=+d.dataset.s;d.textContent=tmFmt(d.__r);d.classList.remove('end');d.parentNode.querySelector('.tmb').textContent='▶ EMPEZAR'}
+function lkDraw(w){const svg=w.querySelector('.lks');if(!svg)return;const r=w.getBoundingClientRect();if(!r.width)return;const sw=r.width*.007,hh=r.width*.022;let o='';
+ (w.__c||[]).forEach(i=>{const a=w.querySelector('.lkl .lk[data-i="'+i+'"]').getBoundingClientRect(),b=w.querySelector('.lkr .lk[data-i="'+i+'"]').getBoundingClientRect();
+  const x1=a.right-r.left,y1=a.top+a.height/2-r.top,x2=b.left-r.left,y2=b.top+b.height/2-r.top,t=Math.atan2(y2-y1,x2-x1),c=MC[i%MC.length];
+  o+=`<line x1="${x1}" y1="${y1}" x2="${x2-hh*.6*Math.cos(t)}" y2="${y2-hh*.6*Math.sin(t)}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/><polygon fill="${c}" points="${x2},${y2} ${x2-hh*Math.cos(t-.45)},${y2-hh*Math.sin(t-.45)} ${x2-hh*Math.cos(t+.45)},${y2-hh*Math.sin(t+.45)}"/>`});
+ svg.innerHTML=o}
+function lkOk(w,i){(w.__c=w.__c||[]).push(+i);w.querySelectorAll('.lk[data-i="'+i+'"]').forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.style.setProperty('--c',MC[i%MC.length])});lkDraw(w)}
+function lkReset(){document.querySelectorAll('.slide.on .lkw').forEach(w=>{w.__c=[];w.querySelectorAll('.lk').forEach(x=>x.classList.remove('done','sel','bad'));lkDraw(w)})}
+function lkReveal(){document.querySelectorAll('.slide.on .lkw').forEach(w=>{w.querySelectorAll('.lkl .lk:not(.done)').forEach(x=>lkOk(w,x.dataset.i))})}
+addEventListener('resize',()=>document.querySelectorAll('.lkw').forEach(lkDraw));
+const mDone=x=>{x.classList.remove('sel');x.classList.add('done');x.style.setProperty('--c',MC[x.dataset.i%MC.length])};
 function mReset(){document.querySelectorAll('.mc').forEach(x=>x.classList.remove('done','sel','bad'))}
 function mReveal(){document.querySelectorAll('.mc').forEach(mDone)}
 stage.addEventListener('click',e=>{
+ const hd=e.target.closest('.hd');if(hd){hd.classList.toggle('on');return}                  // palabra tapada
+ const tb=e.target.closest('.tmb');if(tb){tmToggle(tb);return}                                // temporizador
+ const tn=e.target.closest('.tm');if(tn){tmReset(tn);return}
+ const qo=e.target.closest('.qo');                                                             // test de opciones
+ if(qo){const z=qo.parentNode;if(z.classList.contains('fin')||qo.classList.contains('no'))return;
+  if(qo.dataset.ok==='1'){qo.classList.add('good');z.classList.add('fin');const n=qo.closest('.slide').querySelector('.qn');if(n)n.classList.add('show')}
+  else{qo.classList.add('no','bad');setTimeout(()=>qo.classList.remove('bad'),450)}return}
+ const f=e.target.closest('.fc');if(f){if(f.classList.contains('lock'))return;f.classList.toggle('open');const nx=f.nextElementSibling;if(f.classList.contains('open')&&nx)nx.classList.remove('lock');return}                      // carta que se voltea
+ const l=e.target.closest('.lk');                                                              // unir con flechas
+ if(l){const w=l.closest('.lkw');if(l.classList.contains('done'))return;const prev=w.querySelector('.lk.sel');
+  if(prev===l){l.classList.remove('sel');return}
+  if(!prev||prev.parentNode===l.parentNode){if(prev)prev.classList.remove('sel');l.classList.add('sel');return}
+  prev.classList.remove('sel');
+  if(prev.dataset.i===l.dataset.i)lkOk(w,l.dataset.i);else[prev,l].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450)});
+  return}
  const y=e.target.closest('.poster');
  if(y){const id=y.dataset.id;
   if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank');return} // YouTube no permite reproducir dentro de un archivo local
@@ -220,24 +812,29 @@ async function dl(){
  try{
   if(!window.PptxGenJS)await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
   const p=new PptxGenJS();p.layout='LAYOUT_16x9';
-  const RED='B5603A',DEEP='141414',GOLD='D96A3A',CREAM='F8F9FB',INK='1A1A1A';
+  const V=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim().replace('#','');const RED=V('--red'),DEEP=V('--deep'),GOLD=V('--gold'),CREAM=V('--cream'),INK=V('--ink'),SOFT=V('--soft');
   for(const s of SLIDES){
    const sl=p.addSlide(),D=!!s.dark;sl.background={color:D?DEEP:CREAM};
-   const fg=D?'FFFFFF':INK,ac=D?'E8956B':RED;
+   const fg=D?'FFFFFF':INK,ac=D?SOFT:RED;
    sl.addShape(p.ShapeType.rect,{x:0,y:0,w:10,h:.1,fill:{color:GOLD},line:{type:'none'}});
    const tx=(t,x,y,w,h,o={})=>sl.addText(t,Object.assign({x,y,w,h,align:'center',valign:'middle',fontFace:'Georgia',color:fg,margin:0,isTextBox:true},o));
    const pill=(t,y)=>{sl.addShape(p.ShapeType.roundRect,{x:3,y,w:4,h:.6,rectRadius:.28,fill:{color:D?GOLD:RED},line:{type:'none'}});tx(t,3,y,4,.6,{fontSize:20,bold:true,color:D?DEEP:'FFFFFF',fontFace:'Calibri'})};
    const clean=t=>t.replace(/<[^>]+>/g,'');
    switch(s.t){
-    case 'title':if(s.text){tx(s.title,.5,.35,9,.9,{fontSize:38,bold:true,color:ac});tx(s.text,.9,1.5,8.2,3.7,{fontSize:22,valign:'top'});break}tx(s.title,.5,s.sub?1.7:2,9,1.2,{fontSize:s.title.length>12?48:58,bold:true,color:ac});if(s.sub)tx(s.sub,.5,3.1,9,.8,{fontSize:22,fontFace:'Calibri'});break;
+    case 'title':if(s.items){tx(s.title,.5,.4,9,1,{fontSize:38,bold:true,color:ac});s.items.forEach((t,i)=>tx((i+1)+'. '+(t.text||t),1,1.7+i*.8,8,.7,{fontSize:22,align:'left',fontFace:'Calibri'}));break}if(s.text){tx(s.title,.5,.35,9,.9,{fontSize:38,bold:true,color:ac});tx(s.text,.9,1.5,8.2,3.7,{fontSize:22,valign:'top'});break}tx(s.title,.5,s.sub?1.7:2,9,1.2,{fontSize:s.title.length>12?48:58,bold:true,color:ac});if(s.sub)tx(s.sub,.5,3.1,9,.8,{fontSize:22,fontFace:'Calibri'});break;
     case 'praise':tx(s.title,.5,.4,9,.9,{fontSize:42,bold:true,color:ac});sl.addShape(p.ShapeType.roundRect,{x:2,y:1.5,w:6,h:3.4,rectRadius:.15,fill:{color:CREAM},line:{color:GOLD,width:2,dashType:'dash'}});sl.addNotes('Insertar aquí el enlace de YouTube: '+YOUTUBE_URL);break;
-    case 'reading':tx('LECTURA BÍBLICA',.5,1,9,.6,{fontSize:24,bold:true,color:GOLD});tx(s.ref,.5,1.8,9,1.4,{fontSize:50,bold:true,color:ac});if(s.speak)pill('🔊 '+s.speak,3.7);break;
-    case 'verse':tx(s.ref,.5,.35,9,.8,{fontSize:30,bold:true,color:ac});sl.addShape(p.ShapeType.rect,{x:.7,y:1.4,w:.09,h:3.6,fill:{color:GOLD},line:{type:'none'}});tx(s.text,1.1,1.4,8,3.6,{fontSize:24,italic:true,align:'left'});break;
+    case 'reading':tx('LECTURA BÍBLICA',.5,1,9,.6,{fontSize:24,bold:true,color:GOLD});{const r=[].concat(s.ref);tx(r.join('\n'),.5,1.6,9,1.8,{fontSize:r.length>1?36:50,bold:true,color:ac})}if(s.speak)pill('🔊 '+s.speak,3.7);break;
+    case 'verse':{const vs=s.verses||[s],n=vs.length;if(n===1){tx(s.ref,.5,.35,9,.8,{fontSize:30,bold:true,color:ac});sl.addShape(p.ShapeType.rect,{x:.7,y:1.4,w:.09,h:3.6,fill:{color:GOLD},line:{type:'none'}});tx(s.text,1.1,1.4,8,3.6,{fontSize:24,italic:true,align:'left'});break}const bh=5.1/n;vs.forEach((v,k)=>{const y=.25+k*bh;tx(v.ref,.5,y,9,.45,{fontSize:n>2?16:20,bold:true,color:ac});sl.addShape(p.ShapeType.rect,{x:.7,y:y+.5,w:.07,h:bh-.65,fill:{color:GOLD},line:{type:'none'}});tx(v.text,1,y+.5,8.3,bh-.65,{fontSize:n>2?12:15,italic:true,align:'left'})});break}
     case 'invite':tx(s.title,.8,1,8.4,1.7,{fontSize:34,bold:true,color:ac});tx(s.sub,.8,2.8,8.4,.7,{fontSize:22,italic:true,fontFace:'Calibri'});pill(s.badge,3.9);break;
-    case 'question':tx(s.q,.8,.9,8.4,3,{fontSize:26,bold:true});if(s.badge)pill(s.badge,4.2);break;
+    case 'question':tx(s.q,.8,.6,8.4,(s.panels?1.6:3),{fontSize:26,bold:true});if(s.panels)s.panels.forEach((c,i)=>{const w=8.4/s.panels.length-.2,x=.8+i*(w+.2);sl.addShape(p.ShapeType.roundRect,{x,y:2.4,w,h:1.6,rectRadius:.1,fill:{color:CREAM},line:{color:GOLD,width:1.25}});tx([{text:c.name,options:{bold:true,color:RED,fontSize:18,breakLine:true}},{text:c.sub||'',options:{fontSize:13}}],x+.1,2.4,w-.2,1.6,{fontFace:'Calibri'})});if(s.badge)pill(s.badge,4.2);break;
     case 'cronos':tx(s.q,.7,.3,8.6,1.3,{fontSize:18,bold:true});[s.a,s.b].forEach((c,i)=>{const x=.6+i*4.7;sl.addShape(p.ShapeType.roundRect,{x,y:1.8,w:4.1,h:2.2,rectRadius:.1,fill:{color:CREAM},line:{color:GOLD,width:1.5}});tx(c.name,x,2.3,4.1,.7,{fontSize:28,bold:true,color:RED});tx(c.sub,x,3.1,4.1,.5,{fontSize:18,fontFace:'Calibri'})});pill(s.badge,4.4);break;
     case 'six':tx(s.title,.7,.3,8.6,1.2,{fontSize:24,bold:true,color:ac});s.items.forEach((n,i)=>{const x=.6+(i%3)*2.9,y=1.75+Math.floor(i/3)*1.6;sl.addShape(p.ShapeType.roundRect,{x,y,w:2.7,h:1.4,rectRadius:.1,fill:{color:CREAM},line:{color:GOLD,width:1.5}});tx(String(i+1),x,y+.1,2.7,.5,{fontSize:26,bold:true,color:GOLD});tx(n,x,y+.7,2.7,.5,{fontSize:19,bold:true,color:RED,fontFace:'Calibri'})});break;
-    case 'assoc':{tx(s.title,.5,.2,9,.7,{fontSize:19,bold:true,color:ac});s.pairs.forEach((x,i)=>{const y=1+i*.72;sl.addShape(p.ShapeType.rect,{x:.4,y,w:2.3,h:.66,fill:{color:RED},line:{type:'none'}});tx(x.n,.4,y,2.3,.66,{fontSize:16,bold:true,color:'FFFFFF',fontFace:'Calibri'})});
+    case 'quiz':{tx(s.q,.7,.4,8.6,1.3,{fontSize:24,bold:true,color:ac});s.options.forEach((o,i)=>{tx('ABCDEFGH'[i]+')  '+o,1.5,1.9+i*.7,7,.6,{fontSize:20,align:'left',fontFace:'Calibri'})});break}
+    case 'timer':tx(s.title,.5,.6,9,1,{fontSize:30,bold:true,color:ac});tx(String(Math.floor(((s.minutes||0)*60+(s.seconds||0))/60))+':'+String(((s.minutes||0)*60+(s.seconds||0))%60).padStart(2,'0'),.5,1.8,9,1.8,{fontSize:80,bold:true,color:RED});if(s.text)tx(s.text,.8,4,8.4,.8,{fontSize:20,fontFace:'Calibri'});break;
+    case 'image':tx(s.title||s.caption||'',.5,1.5,9,2,{fontSize:34,bold:true,color:ac});break;
+    case 'flip':{tx(s.title,.5,.25,9,.8,{fontSize:26,bold:true,color:ac});const c=s.cols||(s.cards.length<=4?2:3),r=Math.ceil(s.cards.length/c),w=(9.2-(c-1)*.2)/c,hh=(3.9-(r-1)*.2)/r;s.cards.forEach((k,i)=>{const x=.4+(i%c)*(w+.2),y=1.2+Math.floor(i/c)*(hh+.2);sl.addShape(p.ShapeType.rect,{x,y,w,h:hh,fill:{color:CREAM},line:{color:GOLD,width:1.25}});tx([{text:k.front,options:{bold:true,color:RED,fontSize:16,breakLine:true}},{text:k.back,options:{fontSize:11}}],x+.1,y,w-.2,hh,{fontFace:'Calibri'})});break}
+    case 'steps':{tx(s.title,.5,.25,9,.9,{fontSize:28,bold:true,color:ac});s.items.forEach((t,i)=>{const y=1.3+i*.75;sl.addShape(p.ShapeType.ellipse,{x:1,y:y+.05,w:.5,h:.5,fill:{color:RED},line:{type:'none'}});tx(String(i+1),1,y+.05,.5,.5,{fontSize:16,bold:true,color:'FFFFFF',fontFace:'Calibri'});tx(t,1.8,y,7.2,.6,{fontSize:20,bold:true,align:'left',fontFace:'Calibri'})});break}
+    case 'assoc':case 'link':{tx(s.title,.5,.2,9,.7,{fontSize:19,bold:true,color:ac});s.pairs.forEach((x,i)=>{const y=1+i*.72;sl.addShape(p.ShapeType.rect,{x:.4,y,w:2.3,h:.66,fill:{color:RED},line:{type:'none'}});tx(x.n,.4,y,2.3,.66,{fontSize:16,bold:true,color:'FFFFFF',fontFace:'Calibri'})});
       s.order.forEach((k,j)=>{const x=3+(j%2)*3.3,y=1+Math.floor(j/2)*1.5;sl.addShape(p.ShapeType.rect,{x,y,w:3.15,h:1.4,fill:{color:CREAM},line:{color:GOLD,width:1}});tx(s.pairs[k].d,x+.1,y,2.95,1.4,{fontSize:11.5,align:'left',fontFace:'Calibri'})});break}
     case 'four':tx(s.q,.6,.2,8.8,1,{fontSize:17,bold:true});s.items.forEach((c,i)=>{const x=.5+i*2.3;sl.addShape(p.ShapeType.roundRect,{x,y:1.35,w:2.1,h:3.2,rectRadius:.1,fill:{color:CREAM},line:{color:GOLD,width:1.25}});tx(c.h,x+.1,1.5,1.9,1.1,{fontSize:12,bold:true,color:RED,fontFace:'Calibri'});tx(c.d,x+.1,2.7,1.9,1.7,{fontSize:11,valign:'top',fontFace:'Calibri'})});pill(s.badge,4.8);break;
     case 'big':tx(s.text,1,1,8,3.6,{fontSize:44,bold:true,align:'left'});break;
