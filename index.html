@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="otono" data-fondo="otono">
+<html lang="es" data-tema="navidad-rojo" data-fondo="navidad" data-modo="libro" data-efecto="desintegrar" data-efecto-items="ninguno" data-texto="ninguno">
 <head>
+<script>/* permite probar tema y fondo desde la dirección: ?tema=navidad&fondo=navidad */(function(){var q=new URLSearchParams(location.search);["tema","fondo"].forEach(function(k){var v=q.get(k);if(v)document.documentElement.dataset[k]=v})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desbordamiento – Mi Verdadero Ser: Rompe con la Religiosidad y Entra en un Nuevo Nivel</title>
+<title>Desbordamiento 2026 – FE Y PACIENCIA: IDENTIFICA SI LA PACIENCIA ESTÁ ACTIVA Y DESARROLLÁNDOSE EN TU VIDA </title>
 <style>
 /* ═══════════════════════════════════════════════════════════════════
    PARTE 1 · AJUSTES GENERALES  →  tamaño de la diapositiva y colores
@@ -24,7 +25,9 @@
 
  
 
- /* ── COLORES (siempre en formato #RRGGBB) ── */
+ /* ── COLORES DE RESERVA ──
+    ⚠ NO cambies los colores AQUÍ: cada tema (data-tema) tiene su propia línea de colores más abajo y esa MANDA sobre esta.
+    Para probar o cambiar colores usa el tema "mio": busca  MIS COLORES  y edita ahí los 6 colores. */
  --red:#A6452A;   /* COLOR PRINCIPAL: títulos, botones, tarjetas              */
  --gold:#C98B4B;  /* ACENTO: líneas, bordes, detalles                         */
  --cream:#FAF5F0; /* FONDO de las diapositivas claras                         */
@@ -32,7 +35,7 @@
  --deep:#1A1412;  /* FONDO de las diapositivas oscuras (las de dark:true)     */
  --soft:#E3A06B;  /* ACENTO sobre fondo oscuro (palabras destacadas)          */
 
- /* ── OTRAS PALETAS: copia las 6 líneas de color de una de estas y pégalas arriba ──
+ /* ── IDEAS DE PALETAS: copia los 6 colores de una de estas y pégalos en el tema "mio" (bloque MIS COLORES) ──
     ROJO + DORADO + CREMA (clásica):
       --red:#B3121F; --gold:#C9962B; --cream:#FFFBF2; --ink:#3A0A0E; --deep:#8E0F1A; --soft:#F3D27A;
     AZUL + DORADO (elegante):
@@ -48,19 +51,22 @@
 
 /* ═══════════════════════════════════════════════════════════════════
    ELEGIR TEMA DE COLOR Y FONDO (sin copiar colores a mano)
-   En la línea 2 de este archivo está:   <html lang="es" data-tema="roca" data-fondo="circulos">
+   En la línea 2 de este archivo está:   <html lang="es" data-tema="navidad" data-fondo="navidad" …>
    · data-tema  = la paleta de colores   (cambia "roca" por otro nombre de esta lista)
    · data-fondo = el dibujo del fondo    (cambia "circulos" por otro nombre de la lista de fondos)
    Los colores de cada tema están pensados para ir juntos (principal + acento + fondos + texto).
+   PROBAR SIN EDITAR: añade a la dirección  ?tema=verde&fondo=navidad  (p. ej. capitulo-1.html?tema=verde). Es solo para mirar; para dejarlo fijo, cámbialo en la línea 2.
 
    TEMAS:
-     roca          terracota y negro (los colores de La Roca) ← el actual
+     mio           TUS colores: los cambias tú en el bloque  MIS COLORES  (justo debajo de esta lista)
+     roca          terracota y negro (los colores de La Roca)
      clasico       rojo + dorado + crema
      azul          azul marino + dorado
      verde         verde bosque + crema
      morado        morado + dorado (adoración)
      moderno       negro + blanco + rojo (jóvenes)
      navidad       rojo + verde oscuro + dorado
+     navidad-rojo  rojo + granate + dorado (como navidad pero SIN verde: las diapositivas oscuras salen granate)
      semana-santa  morado oscuro + dorado + blanco (luz de la resurrección)
      otono         naranja quemado + mostaza + marrón
      verano        turquesa + amarillo sol + azul profundo
@@ -137,12 +143,93 @@
      Juventud (alt.) .... data-tema="moderno"       data-fondo="puntos"
    También puedes cambiar el dibujo de UNA sola diapositiva con  fondo:'navidad'  dentro de su bloque.
    ═══════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODO DE PRESENTACIÓN  (cómo se entra y cómo se pasa de una diapositiva a otra)
+   En la línea 2:  data-modo="libro"   → cámbialo por otro de esta lista:
+     normal   sin efectos (el de siempre)
+     libro    portada gruesa de cuero que se abre al pulsar; cada diapositiva es una PÁGINA que se pasa
+     tele     una tele antigua con nieve: al pulsar te metes dentro de la pantalla; cada cambio es "cambio de canal"
+     cine     telón rojo que se abre + cuenta atrás 3-2-1 de película; fundidos de proyector con grano
+     rollo    pergamino enrollado que se desenrolla; cada diapositiva se va desplegando de izquierda a derecha
+     viaje    sin portada: la cámara "vuela" hacia la siguiente diapositiva (zoom)
+   · La portada (libro, tele, cine, rollo) sale una vez, al abrir la presentación. Se pulsa o se da a cualquier tecla.
+   · El título de la portada se cambia en  const PORTADA  (en la PARTE 2, junto al enlace de YouTube).
+   · Para probarlos rápido: tecla M (o el botón 🎬) pasa al siguiente modo; también vale  index.html?modo=cine
+   · Si recargas a mitad de la presentación (#7, #12…) no vuelve a salir la portada.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   EFECTOS DE TRANSICIÓN · LEER EN VOZ ALTA · CRONÓMETRO   (qué línea sirve para qué)
+   ───────────────────────────────────────────────────────────────────
+   1) EFECTO AL PASAR DE DIAPOSITIVA  (con data-modo="normal" vale para todas; en libro, tele, cine, rollo y viaje solo para las diapositivas que lleven  efecto:'…')
+        <html … data-modo="normal" data-efecto="desintegrar">      ← línea 2: elige el efecto
+        ninguno       sin efecto
+        fundido       aparece suavemente
+        deslizar      la nueva empuja a la anterior
+        voltear       gira como una tarjeta (3D)
+        persianas     tiras verticales que se cierran
+        tiras         tiras horizontales que se cierran
+        iris          un círculo que se cierra hacia el centro
+        glitch        fallo digital con colores
+        zoom          la anterior se acerca y se desvanece; la nueva llega desde lejos
+        cortina       la nueva se descubre de izquierda a derecha
+        diagonal      barrido en diagonal desde una esquina
+        caer          cae desde arriba y rebota
+        giro          gira y se encoge; la nueva gira y crece
+        enfoque       aparece desenfocada y se va enfocando
+        maquina       se escribe a saltitos, de izquierda a derecha
+        pixelar       se deshace en cuadraditos (orden aleatorio)
+        desintegrar   se convierte en polvo que se lleva el viento (tipo Marvel)
+        aleatorio     cada cambio usa uno distinto
+      · Tecla E  → cambia de efecto sobre la marcha (sale el nombre abajo): para probarlos.
+      · Una diapositiva con SU propio efecto (el resto sigue con el de la línea 2; en modo libro, esa página no se pasa: usa el efecto):
+            {t:'title', title:'…', efecto:'pixelar'},
+   2) EFECTO EN TARJETAS, PREGUNTAS Y PUNTOS QUE VAN SALIENDO (los de reveal:true y los 'steps')
+      · En UNA diapositiva:   {t:'question', …, reveal:true, fx:'desintegrar'},   ← cada tarjeta se forma con ese efecto
+      · En TODAS:             data-efecto-items="pixelar"   (en la línea 2, junto a data-efecto)
+   3) EFECTO EN CUALQUIER ELEMENTO (con JavaScript, por ejemplo en un onclick)
+        fxOut(elemento,'desintegrar')    → el elemento se deshace y queda oculto
+        fxIn (elemento,'pixelar')        → el elemento se forma
+      Ejemplo:  <div class="tools"><button onclick="fxOut(this.parentNode.previousElementSibling,'desintegrar')">💨</button></div>
+      (lo que lleve class="tools" no pasa de diapositiva al pulsarlo)
+      Para añadir un efecto nuevo: copia una línea de la tabla  const FX  (más abajo, cada línea lleva su explicación).
+   4) LEER EN VOZ ALTA  (sale un botón 🔊 y una voz lee el texto; usa las voces del navegador, sin internet si la voz es del sistema)
+        {t:'leer', ref:'Juan 3:16', text:'Porque de tal manera amó Dios al mundo…'},   ← texto grande; se ilumina cada palabra al leerla
+        {t:'verse', ref:'Salmo 23:1', text:'Jehová es mi pastor…', leer:true},          ← en CUALQUIER diapositiva: leer:true lee su texto
+        {t:'question', icon:'🕊', q:'¿…?', leer:'Texto exacto que quieres que se lea'}, ← o escribe tú el texto a leer
+      · Tecla L = empezar / parar.   velocidad:.8 dentro de la diapositiva = más lenta.
+      · Voz, idioma y velocidad generales:  const VOZ  (junto a PORTADA).
+   5) TEXTO QUE SE FORMA PÍXEL A PÍXEL al llegar a cada diapositiva (vale con TODOS los modos, también el libro: pasa la página y el texto se forma)
+        <html … data-texto="enfoque">        ← línea 2: CUALQUIERA de los efectos de arriba (pixelar, desintegrar, maquina, enfoque, caer, zoom…), aleatorio o ninguno
+        const TXT_STAGGER (en el motor) = lo que tarda un bloque de texto en salir después del anterior (salen uno tras otro)
+        {t:'title', title:'…', texto:'desintegrar'},     ← solo esa diapositiva
+   6) TIEMPO
+        {t:'timer', title:'Habla con tu grupo', minutes:3},        ← CUENTA ATRÁS (suena al llegar a 0). Pulsa la cifra para reiniciar.
+        {t:'timer', title:'¿Cuánto tardáis?', crono:true},         ← CRONÓMETRO que sube desde 0:00
+   ═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════
+   MIS COLORES  ←  AQUÍ cambias los colores a tu gusto
+   1) En la línea 2 del archivo pon:  data-tema="mio"
+   2) Cambia estos 6 colores (siempre en formato #RRGGBB), guarda y recarga la página:
+        --red    COLOR PRINCIPAL: títulos, botones, números del índice, tarjetas y el cuero de la portada del libro
+        --gold   ACENTO dorado: la línea bajo cada título, bordes, detalles y las fechas del índice
+        --cream  FONDO de las diapositivas claras (la "hoja" del libro)
+        --ink    TEXTO sobre las diapositivas claras
+        --deep   FONDO de las diapositivas oscuras (dark:true) y de la mesa que rodea al libro
+        --soft   ACENTO sobre fondo oscuro: palabras destacadas y las letras doradas de la portada
+   Ahora mismo llevan los colores de NAVIDAD como punto de partida.
+   Para volver a un tema ya hecho, pon su nombre en data-tema (roca, navidad, otono, verde…).
+   Pon la MISMA línea 2 (data-tema) en index.html y en cada capítulo para que todo se vea igual.
+   ═══════════════════════════════════════════════════════════════════ */
+:root[data-tema="mio"]{--red:#B0262B;--gold:#C9A24A;--cream:#FBF7F0;--ink:#1F2A22;--deep:#14412E;--soft:#E8C766}
 :root[data-tema="clasico"]{--red:#B3121F;--gold:#C9962B;--cream:#FFFBF2;--ink:#3A0A0E;--deep:#8E0F1A;--soft:#F3D27A}
 :root[data-tema="azul"]{--red:#1F3A6B;--gold:#C9A24A;--cream:#F7F9FC;--ink:#10203A;--deep:#0B1F3A;--soft:#E0B04A}
 :root[data-tema="verde"]{--red:#2F6B4F;--gold:#B8963E;--cream:#FBF9F2;--ink:#1B2B22;--deep:#143323;--soft:#D9C27A}
 :root[data-tema="morado"]{--red:#5B2A86;--gold:#D4A017;--cream:#FAF7FD;--ink:#22112F;--deep:#2A1245;--soft:#F0CF6B}
 :root[data-tema="moderno"]{--red:#D32F2F;--gold:#111111;--cream:#FFFFFF;--ink:#111111;--deep:#0D0D0D;--soft:#FF6B6B}
 :root[data-tema="navidad"]{--red:#B0262B;--gold:#C9A24A;--cream:#FBF7F0;--ink:#1F2A22;--deep:#14412E;--soft:#E8C766}
+:root[data-tema="navidad-rojo"]{--red:#B0262B;--gold:#C9A24A;--cream:#FBF7F0;--ink:#2A1012;--deep:#5A0F18;--soft:#E8C766}
 :root[data-tema="semana-santa"]{--red:#5B3A8C;--gold:#D4A63C;--cream:#FFFDF7;--ink:#241A33;--deep:#2C1A4D;--soft:#F3D98B}
 :root[data-tema="otono"]{--red:#B5532A;--gold:#D9892B;--cream:#FBF4EA;--ink:#3A2A1E;--deep:#4A2C17;--soft:#EDB36A}
 :root[data-tema="verano"]{--red:#0E7C86;--gold:#F2A900;--cream:#F7FDFD;--ink:#0F2A33;--deep:#0A3C4A;--soft:#FFD166}
@@ -352,6 +439,225 @@ mark{background:none;color:var(--gold);font-weight:bold}
 #ui:hover{opacity:1}
 #ui button{background:var(--red);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:8px 12px;font:600 14px Calibri,Arial;cursor:pointer}
 #cnt{position:fixed;left:12px;bottom:12px;color:#fff;opacity:.35;font:14px Calibri,Arial}
+
+
+/* ÍNDICE de capítulos */
+.slide:has(.idx){justify-content:flex-start;padding-top:4.2cqw}
+.idx{width:100%;max-width:88cqw;display:flex;flex-direction:column;align-items:center}
+.idx h1{font-size:5cqw}.idx .bar{margin:1.2cqw auto 2.2cqw}
+.idxl{display:grid;grid-template-columns:1fr;gap:.9cqw;width:100%}
+.idxl.dos{grid-template-columns:1fr 1fr;gap:.9cqw 3.5cqw}
+.idxl.dos .cap em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idxl.mini{gap:.2cqw 3.5cqw}.idxl.mini .cap{padding:.5cqw 1.2cqw}.idxl.mini .cap b{width:3.6cqw;height:3.6cqw;font-size:1.9cqw}.idxl.mini .cap strong{font-size:2.1cqw}.idxl.mini .cap em{display:none}.idxl.mini .cap small{font-size:1.1cqw}.idxl.mini .cap u{font-size:1.8cqw}.idxl.mini .cap .dots{margin-bottom:.9cqw}
+.cap{display:flex;align-items:center;gap:1.6cqw;text-align:left;cursor:pointer;padding:1cqw 1.6cqw;border-radius:1cqw;transition:background .2s}
+.cap:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.cap b{flex:none;width:4.6cqw;height:4.6cqw;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 2.4cqw Georgia,serif}
+.cap>div{min-width:0}
+.cap small{display:block;font-size:1.3cqw;letter-spacing:.25cqw;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cap strong{display:block;font:700 2.8cqw/1.15 Georgia,serif;color:var(--ink)}
+.cap em{display:block;font-size:1.6cqw;opacity:.72;font-style:italic;margin-top:.2cqw}
+.cap .dots{flex:1;min-width:4cqw;border-bottom:.3cqw dotted color-mix(in srgb,var(--ink) 42%,transparent);align-self:flex-end;margin-bottom:1.3cqw}
+.cap u{text-decoration:none;font:700 1.9cqw Calibri,Arial,sans-serif;letter-spacing:.1cqw;color:var(--gold);white-space:nowrap}
+.cap.nuevo{background:rgba(201,139,75,.14);background:color-mix(in srgb,var(--gold) 15%,transparent);animation:capLat 2.6s ease-in-out infinite}
+@keyframes capLat{0%,100%{box-shadow:0 0 0 .22cqw var(--gold)}50%{box-shadow:0 0 0 .22cqw var(--gold),0 0 2.4cqw .2cqw var(--gold)}}
+.nb{display:inline-block;margin-left:1cqw;padding:.15cqw .9cqw;border-radius:9cqw;background:var(--red);color:#fff;font-size:1.05cqw;letter-spacing:.2cqw;vertical-align:middle}
+.cap.pronto{opacity:.42;cursor:default}.cap.pronto:hover{background:none}
+.idxl.dos .cap{padding:.7cqw 1.4cqw}.idxl.dos .cap b{width:4.2cqw;height:4.2cqw;font-size:2.1cqw}.idxl.dos .cap strong{font-size:2.4cqw}
+.idxl.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:column;grid-template-rows:repeat(4,auto)}.idxl.dos .cap{min-width:0}.idxl.dos .cap>div{flex:1;min-width:0}.idxl.dos .cap .dots{display:none}.idxl.dos .cap strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* EFECTOS · LEER EN VOZ ALTA · AVISO */
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+.fx-dust *{image-rendering:auto}
+.fxc{position:absolute;left:0;top:0;width:100%;height:100%;z-index:36;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:.7em 1.5em;border-radius:99px;font:600 clamp(13px,1.4vw,20px) Calibri,Arial,sans-serif;z-index:90;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.vz{display:inline-flex;align-items:center;gap:1.2cqw;cursor:pointer;margin-top:2.6cqw;padding:1.1cqw 3.6cqw;border-radius:5cqw;background:var(--red);color:#fff;font-weight:700;font-size:2.5cqw;letter-spacing:.3cqw;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.25);user-select:none;transition:background .2s,transform .15s}
+.vz:hover{transform:scale(1.04)}.vz.on{background:var(--gold)}
+.vzabs{position:absolute;bottom:3.2cqw;left:50%;transform:translateX(-50%);margin:0;z-index:6;font-size:2cqw;padding:.8cqw 2.6cqw}
+.vzabs:hover{transform:translateX(-50%) scale(1.04)}
+.leer-t{white-space:pre-line}
+.leer-t .w{border-radius:.5cqw;padding:0 .25cqw;transition:background .12s,color .12s}
+.leer-t .w.on{background:var(--gold);color:#fff}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODOS DE PRESENTACIÓN (data-modo en la línea 2) · libro, tele, cine, rollo, viaje
+   Cambian la forma de ENTRAR a la presentación y de PASAR de una diapositiva a otra.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{--sw:min(100vw,calc(100vh*var(--w)/var(--h)));--u:calc(var(--sw)/100)}
+html.m-libro,html.m-rollo{--sw:min(92vw,calc(92vh*var(--w)/var(--h)))}
+html.m-libro #stage,html.m-rollo #stage{width:var(--sw)}
+html.m-libro,html.m-libro body{background:#0d0806!important}
+html.m-libro,html.m-libro body{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--deep) 72%,#000),#060302 78%)!important}
+html.m-tele,html.m-tele body{background:radial-gradient(ellipse at 50% 55%,#2b2622,#0b0a09 75%)!important}
+html.m-cine,html.m-cine body{background:#050507!important}
+html.m-rollo,html.m-rollo body{background:radial-gradient(ellipse at 50% 40%,#6b4526,#251409 82%)!important}
+
+/* capas de transición */
+.slide.keep{display:flex;z-index:1}.slide.on{z-index:2}
+.slide.t-in,.slide.v-in{z-index:3}.slide.pg-out,.slide.pg-in,.slide.v-out{z-index:4}
+#chn{position:absolute;inset:0;width:100%;height:100%;z-index:31;pointer-events:none;opacity:0;image-rendering:pixelated}
+
+/* LIBRO: página que se pasa */
+html.m-libro #stage{perspective:calc(var(--u)*170);border-radius:calc(var(--u)*.4) calc(var(--u)*.9) calc(var(--u)*.9) calc(var(--u)*.4);
+ box-shadow:calc(var(--u)*.45) calc(var(--u)*.45) 0 #f4ecda,calc(var(--u)*.8) calc(var(--u)*.8) 0 #cbbfa4,calc(var(--u)*1.2) calc(var(--u)*1.2) 0 #f4ecda,calc(var(--u)*1.55) calc(var(--u)*1.55) 0 #b9ac90,calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*2.6) rgba(0,0,0,.65)}
+html.m-libro .slide,html.m-rollo .slide{overflow:hidden}
+html.m-libro .slide{border-radius:inherit;background-image:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.05) 3%,transparent 7%)}
+html.m-libro .slide.dark{background-image:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 3%,transparent 7%)}
+.slide.pg-out{transform-origin:0 50%;animation:pgOut .95s cubic-bezier(.55,.05,.3,1) both}
+.slide.pg-in{transform-origin:0 50%;animation:pgIn .95s cubic-bezier(.3,.05,.45,1) both}
+@keyframes pgOut{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.86)}85%{opacity:1}100%{transform:rotateY(-108deg);opacity:0;filter:brightness(.5)}}
+@keyframes pgIn{0%{transform:rotateY(-108deg);opacity:0;filter:brightness(.5)}15%{opacity:1}55%{filter:brightness(.86)}100%{transform:rotateY(0);filter:brightness(1)}}
+
+/* TELE: cambio de canal */
+html.m-tele .slide.t-in{animation:tvIn .7s ease-out both}
+@keyframes tvIn{0%{transform:scale(1,.006);filter:brightness(7)}35%{transform:scale(1,1.04);filter:brightness(2.4) saturate(1.7) hue-rotate(25deg)}65%{transform:translateX(.7cqw) skewX(1.2deg);filter:brightness(1.35) hue-rotate(-12deg)}100%{transform:none;filter:none}}
+html.m-tele #stage::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.4))}
+
+/* CINE: fundido de proyector con grano */
+html.m-cine .slide.t-in{animation:cineIn 1s ease-out both}
+@keyframes cineIn{0%{opacity:0;transform:scale(1.05);filter:brightness(2.4) sepia(.5) contrast(1.2)}35%{opacity:1;filter:brightness(1.5) sepia(.35)}60%{filter:brightness(1.08) sepia(.15)}80%{filter:brightness(1.18) sepia(.08)}100%{opacity:1;transform:none;filter:none}}
+html.m-cine #stage::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5))}
+html.m-cine #chn{opacity:.09;mix-blend-mode:overlay}
+
+/* ROLLO: el pergamino se va desenrollando */
+html.m-rollo .slide.t-in{animation:rlIn 1s cubic-bezier(.5,0,.2,1) both}
+html.m-rollo .slide.t-in.rev{animation-name:rlInR}
+@keyframes rlIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rlInR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+html.m-rollo.rl-on #stage{clip-path:inset(0 44% 0 44%);transition:clip-path 1.7s cubic-bezier(.5,0,.2,1)}
+html.m-rollo.rl-on.rl-open #stage{clip-path:inset(0 0 0 0)}
+
+/* VIAJE: la cámara vuela hacia la siguiente */
+.slide.v-out{animation:vOut .85s cubic-bezier(.6,0,.4,1) both}
+.slide.v-in{animation:vIn .85s cubic-bezier(.3,0,.3,1) both}
+.slide.v-out.rev{animation-name:vOutR}.slide.v-in.rev{animation-name:vInR}
+@keyframes vOut{to{transform:scale(2.6);opacity:0;filter:blur(8px)}}
+@keyframes vIn{from{transform:scale(.4);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+@keyframes vOutR{to{transform:scale(.4);opacity:0;filter:blur(8px)}}
+@keyframes vInR{from{transform:scale(2.6);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+
+/* PORTADAS (se muestran antes de la primera diapositiva) */
+#intro{position:fixed;inset:0;z-index:60;cursor:pointer;overflow:hidden;user-select:none;-webkit-user-select:none;color:#fff}
+#intro.fade{opacity:0;pointer-events:none;transition:opacity .7s}
+#intro .hint{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;color:rgba(255,255,255,.7);font-size:calc(var(--u)*1.7);font-weight:600;font-family:Calibri,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;animation:hintP 1.8s ease-in-out infinite;z-index:9}
+#intro.open .hint,#intro.go .hint{opacity:0!important;animation:none;transition:opacity .3s}
+@keyframes hintP{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* · libro */
+#intro.libro{background:#0d0806;perspective:calc(var(--u)*170);background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--deep) 72%,#000),#060302 78%);transition:background .55s .8s}
+#intro.libro.open{background:transparent}
+.bk{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:var(--w)/var(--h);transform:translate(-50%,-50%) scale(.62) rotateY(-14deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,0,.2,1)}
+#intro.open .bk{transform:translate(-50%,-50%) scale(1)}
+#intro.open .bk-pages{opacity:0;transition:opacity .25s .75s}
+.bk-f{position:absolute;inset:0;transform-style:preserve-3d;animation:bkF 5s ease-in-out infinite}
+#intro.open .bk-f{animation:none}
+@keyframes bkF{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-1.2))}}
+.bk-pages{position:absolute;inset:1.4% -1.8% -2.2% 1.2%;border-radius:0 calc(var(--u)*.7) calc(var(--u)*.7) 0;background:repeating-linear-gradient(90deg,#efe6d2 0 .3%,#c9bc9f .3% .5%);box-shadow:0 calc(var(--u)*2.5) calc(var(--u)*6) rgba(0,0,0,.75)}
+.bk-cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.55,.05,.25,1) .75s}
+#intro.open .bk-cover{transform:rotateY(-178deg)}
+.bk-front,.bk-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*.4) calc(var(--u)*1.1) calc(var(--u)*1.1) calc(var(--u)*.4)}
+.bk-front{background:linear-gradient(135deg,#7a3418,#3f1a0c);background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.14),transparent 55%),repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),linear-gradient(135deg,color-mix(in srgb,var(--red) 82%,#000),color-mix(in srgb,var(--red) 38%,#000));box-shadow:inset 0 0 calc(var(--u)*3) rgba(0,0,0,.55),calc(var(--u)*.6) calc(var(--u)*.8) calc(var(--u)*2) rgba(0,0,0,.5)}
+.bk-front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6.5%;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.12) 55%,rgba(255,255,255,.1) 78%,rgba(0,0,0,.4))}
+.bk-back{transform:rotateY(180deg);background:linear-gradient(90deg,#d9cdb0,#f2ead6 20%,#efe5cc)}
+.bk-frame{position:absolute;inset:6% 5% 6% 11%;border:calc(var(--u)*.3) solid var(--soft);border-radius:calc(var(--u)*.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--soft);gap:calc(var(--u)*1.2);box-shadow:0 0 0 calc(var(--u)*.7) transparent,inset 0 0 0 calc(var(--u)*.9) transparent,0 0 0 calc(var(--u)*.2) var(--soft)}
+.bk-frame::before{content:"";position:absolute;inset:calc(var(--u)*1);border:calc(var(--u)*.12) solid var(--soft);border-radius:calc(var(--u)*.5);opacity:.7}
+.bk-orn{font-size:calc(var(--u)*7);line-height:1;filter:drop-shadow(0 calc(var(--u)*.2) calc(var(--u)*.3) rgba(0,0,0,.5))}
+.bk-frame h1{font-size:calc(var(--u)*5);letter-spacing:calc(var(--u)*.45);color:var(--soft);text-shadow:0 calc(var(--u)*.15) calc(var(--u)*.3) rgba(0,0,0,.55);padding:0 calc(var(--u)*2)}
+.bk-frame i{display:block;width:calc(var(--u)*14);height:calc(var(--u)*.25);background:linear-gradient(90deg,transparent,var(--soft),transparent)}
+.bk-frame p{font-family:Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.1);max-width:68%;line-height:1.35;opacity:.92}
+
+#intro.corto .bk-frame h1{font-size:calc(var(--u)*11);letter-spacing:calc(var(--u)*1)}
+#intro.corto .bk-orn{font-size:calc(var(--u)*8)}
+#intro.corto .ct-t h1{font-size:calc(var(--u)*12);letter-spacing:calc(var(--u)*1)}
+#intro.corto .tv-play h1{font-size:calc(var(--u)*5.4)}
+#intro.corto .rl-strip h1{font-size:calc(var(--u)*5.2)}
+/* · tele */
+#intro.tele{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#3a322b,#0c0a09 72%)}
+.tv{position:relative;width:calc(var(--u)*72);margin-top:calc(var(--u)*9)}
+.tv-ant{position:absolute;left:50%;bottom:calc(100% - var(--u)*.6);width:0;height:0}
+.tv-ant i{position:absolute;bottom:0;left:calc(var(--u)*-.3);width:calc(var(--u)*.6);height:calc(var(--u)*14);background:linear-gradient(90deg,#777,#eee,#666);border-radius:99px;transform-origin:50% 100%}
+.tv-ant i:first-child{transform:rotate(-32deg)}.tv-ant i:last-child{transform:rotate(28deg)}
+.tv-ant::after{content:"";position:absolute;left:calc(var(--u)*-3.2);bottom:calc(var(--u)*-.8);width:calc(var(--u)*6.4);height:calc(var(--u)*2.4);background:#1f1812;border-radius:99px 99px 0 0}
+.tv-body{position:relative;display:flex;gap:calc(var(--u)*3);padding:calc(var(--u)*3.6);background:linear-gradient(160deg,#a07a54,#6a4a2d 55%,#4d3420);border-radius:calc(var(--u)*4.5);box-shadow:inset 0 0 0 calc(var(--u)*.4) rgba(0,0,0,.35),inset 0 calc(var(--u)*.5) calc(var(--u)*1) rgba(255,255,255,.25),0 calc(var(--u)*3) calc(var(--u)*6) rgba(0,0,0,.7)}
+.tv-screen{position:relative;flex:none;width:calc(var(--u)*48);aspect-ratio:var(--w)/var(--h);border-radius:calc(var(--u)*2.6);overflow:hidden;background:#111;box-shadow:0 0 0 calc(var(--u)*.9) #17120e,inset 0 0 calc(var(--u)*5) rgba(0,0,0,.9)}
+.tv-screen canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.8}
+.tv-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 calc(var(--u)*.14),transparent calc(var(--u)*.14) calc(var(--u)*.42)),linear-gradient(115deg,rgba(255,255,255,.17),transparent 38%)}
+.tv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.tv-play>div{background:rgba(0,0,0,.62);padding:calc(var(--u)*1.6) calc(var(--u)*3.2);border-radius:calc(var(--u)*1);text-align:center;box-shadow:0 0 calc(var(--u)*3) rgba(0,0,0,.6)}
+.tv-play b{display:block;font-size:calc(var(--u)*5);line-height:1;color:var(--soft)}
+.tv-play h1{font-size:calc(var(--u)*2.9);letter-spacing:calc(var(--u)*.3);color:#fff;margin-top:calc(var(--u)*.6)}
+.tv-play small{display:block;font-size:calc(var(--u)*1.3);letter-spacing:.25em;color:rgba(255,255,255,.75);margin-top:calc(var(--u)*.7);text-transform:uppercase;font-family:Calibri,Arial,sans-serif}
+#intro.go .tv-play{opacity:0;transition:opacity .25s}
+#intro.go .tv-screen{animation:tvFlash .4s ease-out}
+@keyframes tvFlash{0%{filter:brightness(1)}40%{filter:brightness(3.2)}100%{filter:brightness(1)}}
+.tv-side{flex:1;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.2);padding-top:calc(var(--u)*.8)}
+.knob{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e3c6,#a98a5e 55%,#3e2b17);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*.8) rgba(0,0,0,.6);position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:8%;width:calc(var(--u)*.45);height:34%;background:#2a1c0e;transform:translateX(-50%);border-radius:2px}
+.knob+.knob{transform:rotate(58deg)}
+.spk{width:82%;flex:1;border-radius:calc(var(--u)*.8);background:repeating-linear-gradient(0deg,#1b130c 0 calc(var(--u)*.5),#3d2c1a calc(var(--u)*.5) calc(var(--u)*1))}
+.tv-legs{display:flex;justify-content:space-between;padding:0 10%}
+.tv-legs i{display:block;width:calc(var(--u)*3.4);height:calc(var(--u)*3);background:linear-gradient(#2b1c10,#150d07);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+
+/* · cine */
+#intro.cine{background:#000}
+.ct-room{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#24080e,#040102 78%)}
+.ct-c{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 1.1%,rgba(255,255,255,.08) 1.1% 2.4%,rgba(0,0,0,.22) 2.4% 4.2%,transparent 4.2% 6%),linear-gradient(#9a1424,#640b16 58%,#3a050c);box-shadow:0 0 calc(var(--u)*6) rgba(0,0,0,.8);transition:transform 1.9s cubic-bezier(.5,0,.2,1)}
+.ct-l{left:0;transform-origin:0 50%}.ct-r{right:0;transform-origin:100% 50%}
+#intro.open .ct-l{transform:translateX(-14%) scaleX(.3)}#intro.open .ct-r{transform:translateX(14%) scaleX(.3)}
+.ct-val{position:absolute;left:0;right:0;top:0;height:12%;z-index:4;background:linear-gradient(#b01a2d,#6d0c18);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.5) rgba(0,0,0,.7)}
+.ct-val::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--u)*3);background:radial-gradient(circle at 50% 0,#6d0c18 0 71%,transparent 72%) 0 0/calc(var(--u)*7) calc(var(--u)*3) repeat-x;filter:drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) rgba(0,0,0,.6))}
+.ct-val::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*.5);background:linear-gradient(90deg,#8a6a1f,#f3d27a,#8a6a1f)}
+.ct-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f3d27a;text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.6) rgba(0,0,0,.7);gap:calc(var(--u)*1.2);transition:opacity .7s}
+#intro.open .ct-t{opacity:0}
+.ct-t small{font-size:calc(var(--u)*1.7);letter-spacing:.6em;font-family:Calibri,Arial,sans-serif;font-weight:700}
+.ct-t h1{font-size:calc(var(--u)*6.4);color:#f3d27a;letter-spacing:calc(var(--u)*.6)}
+.ct-t p{font-family:Georgia,serif;font-style:italic;font-size:calc(var(--u)*2);max-width:60%;color:#f0dcae}
+.ct-t b{font-size:calc(var(--u)*3);font-weight:400}
+.ct-ld{display:none;position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:var(--w)/var(--h);transform:translate(-50%,-50%);z-index:5;background:#b9b5a6;overflow:hidden;place-items:center;animation:ldJit .12s steps(2) infinite}
+@keyframes ldJit{0%{transform:translate(-50%,-50%)}100%{transform:translate(-50.1%,-49.8%)}}
+.ct-ld .ld-s{position:absolute;inset:-60%;background:conic-gradient(from 0deg,rgba(0,0,0,.28) 0 25%,transparent 25% 100%);animation:ldSpin .55s linear infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+.ct-ld .ld-r{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;max-height:84%;height:84%;width:auto;transform:translate(-50%,-50%);border:calc(var(--u)*.5) solid #222;border-radius:50%}
+.ct-ld .ld-r::before,.ct-ld .ld-r::after{content:"";position:absolute;background:#222}
+.ct-ld .ld-r::before{left:50%;top:-15%;bottom:-15%;width:calc(var(--u)*.25);transform:translateX(-50%)}
+.ct-ld .ld-r::after{top:50%;left:-15%;right:-15%;height:calc(var(--u)*.25);transform:translateY(-50%)}
+.ct-ld b{position:relative;font-family:Georgia,serif;font-size:calc(var(--u)*24);color:#1b1b1b;z-index:2}
+.ct-ld::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))}
+
+/* · rollo */
+#intro.rollo{background:none}
+#intro.rollo.done{pointer-events:none}
+.rl{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:var(--w)/var(--h);transform:translate(-50%,-50%)}
+.rl-strip{position:absolute;left:44%;right:44%;top:0;bottom:0;z-index:1;background:linear-gradient(90deg,#b98f55,#e8d3a0 22%,#f6e8c4 50%,#e8d3a0 78%,#b98f55);box-shadow:inset 0 0 calc(var(--u)*3) rgba(90,50,10,.55);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transition:opacity .6s}
+#intro.open .rl-strip{opacity:0}
+.seal{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8404f,#7a0f1a);color:#f3d27a;display:grid;place-items:center;font-size:calc(var(--u)*2.8);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.8) rgba(0,0,0,.5)}
+.rl-strip h1{writing-mode:vertical-rl;font-size:calc(var(--u)*3.1);letter-spacing:calc(var(--u)*.45);color:#5a3a14;text-shadow:none}
+.rl-r{position:absolute;top:-5%;bottom:-5%;width:3.4%;z-index:2;border-radius:calc(var(--u)*1.6);background:linear-gradient(90deg,#2a170b,#8a5a32 30%,#dcaa70 50%,#8a5a32 70%,#2a170b);box-shadow:0 0 calc(var(--u)*3) rgba(0,0,0,.65);transition:left 1.7s cubic-bezier(.5,0,.2,1),right 1.7s cubic-bezier(.5,0,.2,1)}
+.rl-r::before,.rl-r::after{content:"";position:absolute;left:-34%;right:-34%;height:3.6%;border-radius:50%;background:linear-gradient(90deg,#8a6a1f,#f3d27a,#8a6a1f);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.5)}
+.rl-r::before{top:-1.2%}.rl-r::after{bottom:-1.2%}
+.rl-ra{left:40.6%}.rl-rb{right:40.6%}
+#intro.open .rl-ra{left:-1.7%}#intro.open .rl-rb{right:-1.7%}
+#intro.static .rl-r{transition:none}
+
+/* look:'camino' · círculos unidos por una línea */
+.titems.camino{display:flex;justify-content:center;align-items:flex-start;gap:0;max-width:90cqw;margin-top:3.4cqw}
+.titems.camino .ti{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;position:relative;background:none;border:0;box-shadow:none;padding:0}
+.titems.camino .ti:not(:last-child)::after{content:'';position:absolute;top:5.4cqw;left:calc(50% + 6cqw);width:calc(100% - 12cqw);height:.35cqw;background:var(--gold)}
+.titems.camino .ti b{width:11cqw;height:11cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4.6cqw;background:var(--red);border:.45cqw solid var(--gold);margin:0;padding:0}
+.titems.camino .ti span{font-size:2.2cqw;font-weight:700;text-align:center;margin:0}
+/* look:'tarjetas' · cuatro tarjetas numeradas */
+.titems.tarjetas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;max-width:88cqw;counter-reset:r}
+.titems.tarjetas .ti{counter-increment:r;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.6cqw;min-height:21cqw;padding:2cqw .8cqw;background:var(--red);color:#fff;border:0;border-bottom:.8cqw solid var(--gold);border-radius:1.4cqw}
+.titems.tarjetas .ti::before{content:counter(r);font-size:3.2cqw;font-weight:800;line-height:1;opacity:.75}
+.titems.tarjetas .ti b{font-size:5.4cqw;background:none;margin:0;padding:0;width:auto;height:auto}
+.titems.tarjetas .ti span{font-size:2cqw;font-weight:700;text-align:center;line-height:1.25;margin:0;color:#fff}
+
+/* look:'filas' · preguntas en filas que salen una a una */
+.filas{display:flex;flex-direction:column;gap:1.6cqw;width:84%;margin-top:2cqw}
+.filas .fila{display:flex;align-items:center;gap:2.4cqw;background:#fff;border-left:.8cqw solid var(--gold);border-radius:1.2cqw;padding:1.8cqw 2.4cqw;box-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.12);text-align:left}
+.filas .fila i{flex:none;width:5.6cqw;height:5.6cqw;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:2.8cqw}
+.filas .fila span{font-size:2.4cqw;line-height:1.35;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -361,10 +667,18 @@ mark{background:none;color:var(--gold);font-weight:bold}
   <button onclick="go(-1)" title="Anterior">◀</button>
   <button onclick="go(1)" title="Siguiente">▶</button>
   <button onclick="fs()" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
-  <button onclick="dl()" id="dlb" title="Descargar PowerPoint" aria-label="Descargar PowerPoint">⬇</button>
 </div>
 
 <script>
+/* ═══════════════════════════════════════════════════════════════════
+   ARCHIVO DE UN CAPÍTULO  (es el que se reutiliza: uno por tema)
+   Para crear el capítulo siguiente:
+     1. Copia este archivo y ponle otro nombre, p. ej.  capitulo-2.html  (en la MISMA carpeta que index.html y las imágenes).
+     2. Cambia el título de la pestaña (línea 6, <title>) y las diapositivas (PARTE 2, más abajo).
+     3. Abre index.html y añade UNA línea en  const CAPITULOS  con el título, la fecha y el nombre de este archivo.
+   · Tecla I = volver al índice (index.html).   · Inicio (Home) = primera diapositiva.
+   · La apariencia (tema, fondo, modo, efecto, texto) se cambia en la línea 2. Ponla igual que en index.html para que todo parezca el mismo libro.
+   ═══════════════════════════════════════════════════════════════════ */
 /* ═══════════════════════════════════════════════════════════════════
    PARTE 2 · TUS DIAPOSITIVAS  →  aquí cambias los textos cada vez.
    Cada línea {t:'…'} es UNA diapositiva y el orden es el de la lista.
@@ -388,7 +702,14 @@ mark{background:none;color:var(--gold);font-weight:bold}
    IMÁGENES: sube el archivo (por ejemplo imagen.png) al MISMO repositorio de GitHub y a la MISMA carpeta
              que index.html, y escribe su nombre exacto (mayúsculas y minúsculas incluidas).
    ═══════════════════════════════════════════════════════════════════ */
-const YOUTUBE_URL = "https://www.youtube.com/watch?v=We9t45tn8wA&list=RDWe9t45tn8wA&start_radio=1"; // ← enlace de YouTube de la alabanza 
+/* PORTADA para los modos libro, tele, cine y rollo (lo que se ve antes de la primera diapositiva) */
+const PORTADA = {titulo:'CÉLULA', sub:'', mostrar:false};   // en los capítulos NO sale la portada: sale en index.html
+const VOLVER = 'index.html?indice';                         // tecla I = volver al índice
+/* (El ÍNDICE de capítulos está en index.html; aquí no se usa.) */
+const INDICE = {titulo:'ÍNDICE', palabra:'Capítulo'};
+/* VOZ para "leer en voz alta": lang = idioma · rate = velocidad (1 = normal, .8 = más lenta) · nombre = (opcional) parte del nombre de una voz instalada, p. ej. 'Paulina', 'Jorge', 'Google español' */
+const VOZ = {lang:'es-ES', rate:.92, pitch:1, nombre:''};
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=WcNUA6Bnn8w"; // ← enlace de YouTube de la alabanza 
 
 const SLIDES = [
  /* ━━ DIAPOSITIVA 1 · BIENVENIDA ━━
@@ -420,7 +741,7 @@ const SLIDES = [
       (Con varias fotos, 'fondo', 'pantalla', 'mitad' y 'franja' también funcionan; con slideshow:true el pase de fotos queda de fondo.)
  */
 
-{t:'title', title:'BIENVENIDA', icon:'♥', dark:true, image:'imagen.png', imageStyle:'arriba'},
+{t:'title', title:'BIENVENIDA', icon:'♥', dark:true, image:'imagen.png', imageStyle:'polaroid'},
 
  /* ━━ DIAPOSITIVA 2 · VISIÓN ━━
     AHORA:   Título con el texto de la visión debajo (text).
@@ -437,7 +758,7 @@ const SLIDES = [
   text:`Somos una iglesia en movimiento con una visión pastoral relacional, que vivimos la misión en fe, esperanza y amor a las naciones, para que todos sean pastoreados y que ninguno se pierda, siendo, haciendo, equipando y plantando discípulos a tráves de las relaciones en células de amistad. Esta es nuestra visión y propósito.`}, 
  
 
-{t:'title', title:'LAS 5 Ps', icon:'🖐️', items:[{icon:'📢',text:'Predicar'},{icon:'🐑',text:'Pastorear'},{icon:'🛠️',text:'Preparar'},{icon:'🌱',text:'Plantar'},{icon:'🎯',text:'Propósito'}], reveal:true},  
+{t:'title', title:'LAS 5 Ps', icon:'🖐️', look:'camino', items:[{icon:'📢',text:'Predicar'},{icon:'🐑',text:'Pastorear'},{icon:'🛠️',text:'Preparar'},{icon:'🌱',text:'Plantar'},{icon:'🎯',text:'Propósito'}], reveal:true, fx:'desintegrar'},  
 
 /* 
     AHORA:   Título solo (sin opciones).
@@ -450,7 +771,7 @@ const SLIDES = [
         {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:[{icon:'🤫',text:'Escucha'},{icon:'🙋',text:'Participa'},{icon:'🤝',text:'Respeta'},{icon:'😊',text:'Disfruta'}]},
  */
 
-    {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', items:[{icon:'🤫',text:'Confidencialidad'},{icon:'✝️',text:'Cristo en el Centro'},{icon:'🤝',text:'Supervisión Mutua'},{icon:'🔮',text:'Transparencia'}]},
+    {t:'title', title:'REGLAS DEL JUEGO', icon:'🎲', look:'tarjetas', reveal:true, items:[{icon:'🤫',text:'Confidencialidad'},{icon:'✝️',text:'Cristo en el Centro'},{icon:'🤝',text:'Supervisión Mutua'},{icon:'🔮',text:'Transparencia'}]},
 
  /* ━━ DIAPOSITIVA 4 · ROMPEHIELOS ━━
     AHORA:   Título solo.
@@ -461,9 +782,11 @@ const SLIDES = [
         {t:'flip', title:'ROMPEHIELOS', sequential:true, cols:3, cards:[{icon:'❓',front:'RETO 1',back:'Texto'},{icon:'❓',front:'RETO 2',back:'Texto'},{icon:'❓',front:'RETO 3',back:'Texto'}]},
     ALTERNATIVA C) con cuenta atrás — pega esto en su lugar:
         {t:'timer', title:'ROMPEHIELOS', minutes:2, text:'Cuéntale a tu compañero…'},
+    ALTERNATIVA D) cronómetro que sube (para medir cuánto tardan):  {t:'timer', title:'¿Cuánto tardáis?', crono:true},
+    LEER EN VOZ ALTA — ver el bloque "EFECTOS · LEER EN VOZ ALTA · CRONÓMETRO" arriba del todo (ejemplos con {t:'leer'} y leer:true).
  */
 
- {t:'title', title:'ROMPEHIELOS', icon:'😊'},
+ {t:'title', title:'ROMPEHIELOS', icon:'⛓️‍💥'},
 
  /* ━━ DIAPOSITIVA 5 · ALABANZA ━━
     AHORA:   Botón de play que reproduce el vídeo dentro de la diapositiva.
@@ -483,7 +806,7 @@ const SLIDES = [
         {t:'big', text:'DESBORDAMIENTO', dark:true},
  */
 
- {t:'title', title:'DESBORDAMIENTO', sub:'MI VERDADERO SER: ROMPE CON LA RELIGIOSIDAD Y ENTRA EN UN NUEVO NIVEL', icon:'🌱', dark:true},
+ {t:'title', title:'DESBORDAMIENTO', sub:'FE Y PACIENCIA : IDENTIFICA SI LA PACIENCIA ESTÁ ACTIVA Y DESARROLLÁNDOSE EN TU VIDA', icon:'📖', dark:true},
 
  /* ━━ DIAPOSITIVA 7 · DECLARACIÓN DE FE ━━
     AHORA:   Texto con palabras destacadas en color.
@@ -492,7 +815,7 @@ const SLIDES = [
         {t:'declare', title:'DECLARACIÓN DE FE', dark:true, text:`«Tu declaración».`, hi:['palabra1'], chips:['PALABRA1','PALABRA2']},
  */
  
- {t:'fe', title:'1 .- LA VOCACIÓN:', dark:true, text:'Mi primera identidad es ser HIJO de DIOS', hi:['primera','identidad','HIJO','DIOS']},
+ {t:'fe', title:'1.- MANTENER MI CONVICCIÓN EN TIEMPOS DE CRISIS', dark:true, text:'UN ESPÍRITU SUPERIOR', hi:['']},
   
  /* ━━ DIAPOSITIVA 8 · LECTURA BÍBLICA (1.ª) ━━
     AHORA:   Anuncia el pasaje + botón LEE EN VOZ ALTA.
@@ -501,7 +824,7 @@ const SLIDES = [
         {t:'reading', ref:'HEBREOS 10:35-36'},
  */
 
- {t:'reading', ref:'1º TIMOTEO 4:8', speak:'LEE EN VOZ ALTA'},
+ {t:'reading', ref:'DANIEL 6:3,10', speak:'LEE EN VOZ ALTA'},
 
  /* ━━ DIAPOSITIVA 9 · TEXTO BÍBLICO (1.ª) ━━
     AHORA:   Versículo completo.
@@ -512,8 +835,10 @@ const SLIDES = [
         {t:'fe', title:'HEBREOS 10:35-36', text:`Texto…`, hi:['confianza','paciencia']},
  */
 
- {t:'verse', ref:'1º TIMOTEO 4:8 RVR', text:'«porque el ejercicio corporal para poco es provechoso, pero la piedad para todo aprovecha, pues tiene promesa de esta vida presente, y de la venidera» '},
-
+{t:'verse', verses:[
+  {ref:'DANIEL 6:3 RVR', text:'« Pero Daniel mismo era superior a estos sátrapas y gobernadores, porque había en él un espíritu superior; y el rey pensó en ponerlo sobre todo el reino. »'},
+  {ref:'DANIEL 6:10 RVR', text:'« Cuando Daniel supo que el edicto había sido firmado, entró en su casa, y abiertas las ventanas de su cámara que daban hacia Jerusalén, se arrodillaba tres veces al día, y oraba y daba gracias delante de su Dios, como lo solía hacer antes. »'}
+]},
  /* ━━ DIAPOSITIVA 10 · PREGUNTA 1 ━━
     AHORA:   Pregunta con etiqueta EXPLICA.
     CAMBIA:  q · badge · icon.
@@ -526,10 +851,10 @@ const SLIDES = [
     ALTERNATIVA D) cartas en secuencia (se habilita la siguiente al voltear la anterior) — pega esto en su lugar:
         {t:'flip', title:'FE Y PACIENCIA', sequential:true, cols:2, cards:[{front:'¿POR QUÉ LA FE?',back:'Respuesta'},{front:'¿POR QUÉ LA PACIENCIA?',back:'Respuesta'}]},
  */
-{t:'flip', title:'PREGUNTAS', sequential:false, cols:2, 
-    cards:[
-    {image:'imagen_1.png',front:'',back:'¿Cómo puedes manifestar tu identidad como hijo de Dios en tu familia, trabajo y relaciones? Comparte'},
-    {image:'imagen_1.png',front:'',back:'¿Cómo puedes puedes convertir tu profesión o tu entorno habitual en un campo de misión? Comparte'}]},
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, look:'filas', 
+    cards:[{image:'imagen_1.png',front:'',back:'¿Qué significa tener un espíritu superior? Explica'},
+    {image:'imagen_1.png',front:'',back:'¿Cómo puedes manifestar ese espíritu superior cuando atraviesas una crisis? Comparte'},
+    {image:'imagen_1.png',front:'',back:'¿Qué significa tapar la boca de los leones? Explica y pon un ejemplo'}], fx:'fundido'},
 
 // {t:'question', icon:'🕊', q:'¿Por qué son necesarias la fe y la paciencia para alcanzar las promesas de Dios?', badge:'EXPLICA'},
  /* ━━ DIAPOSITIVA 11 · CRONOS Y KAIRÓS ━━
@@ -542,8 +867,8 @@ const SLIDES = [
     ALTERNATIVA C) como pregunta con paneles — pega esto en su lugar:
         {t:'question', q:'¿Qué diferencia hay…?', badge:'COMENTA', panels:[{icon:'⏱',name:'CRONOS',sub:'Cronológico'},{icon:'☀',name:'KAIRÓS',sub:'Oportuno'}]},
  */
-{t:'declare', title:'', dark:true, text:'«PRIMERO SOY HIJO DE DIOS. Mi identidad no está determinada por lo que hago, sino por quién soy en Dios.»',
-  hi:['primero','hijo','dios','identidad', 'hago', 'soy', 'dios'], chips:[] },
+{t:'declare', title:'DECLARAR', dark:false, text:'« TENGO UN ESPÍRITU SUPERIOR. MIS CIRCUNSTANCIAS NO DETERMINAN MIS CONVICCIONES. »',
+  hi:['ESPÍRITU','SUPERIOR','CIRCUNSTANCIAS','NO', 'DETERMINAN', 'CONVICCIONES', ], chips:[] },
 
 // {t:'cronos', q:'¿Qué diferencia hay entre el tiempo Cronos y el tiempo Kairós, y cómo nos ayuda la paciencia a esperar el tiempo de Dios?', badge:'COMENTA', a:{icon:'⏱', name:'CRONOS', sub:'Tiempo cronológico'}, b:{icon:'☀', name:'KAIRÓS', sub:'Tiempo oportuno de Dios'}},
  /* ━━ DIAPOSITIVA 12 · TESTIMONIO ━━
@@ -557,7 +882,7 @@ const SLIDES = [
         {t:'image', title:'TESTIMONIOS', img:'testimonio.png', caption:'Escribe aquí una frase'},
  */
 
- {t:'fe', title:'2 .- LA TRANSFORMACIÓN:', dark:true, text:'Rompiendo con la religiosidad', hi:['Transformación','rompiendo','Religiosidad']},
+ {t:'fe', title:'2.- SER CONSTANTES Y MANTENTER LA EXPECTATIVA', dark:true, text:'', hi:['']},
 
  //{t:'question', icon:'★', q:'Comparte un testimonio de algo que esperaste con paciencia, sin rendirte, y que finalmente viste dar fruto en tu vida.'},
  /* ━━ DIAPOSITIVA 13 · LOS SEIS BENEFICIOS ━━
@@ -576,7 +901,7 @@ const SLIDES = [
         {t:'reading', ref:'ISAÍAS 10:27', speak:'LEE EN VOZ ALTA'},
  */
 
-{t:'reading', ref:['Romanos 12:2', '1ª Corintios 6:12'], speak:'LEE EN VOZ ALTA'}, 
+{t:'reading', ref:['Romanos 4:20-21'], speak:'LEE EN VOZ ALTA'}, 
 
 /* 
     AHORA:   Versículo completo.
@@ -586,35 +911,41 @@ const SLIDES = [
  */
 
  {t:'verse', verses:[
-  {ref:'Romanos 12:2 RVR', text:'«No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento, para que comprobéis cuál sea la buena voluntad de Dios, agradable y perfecta.»'},
-  {ref:'1ª Corintios 6:12 RVR', text:'«Todas las cosas me son lícitas, mas no todas convienen; todas las cosas me son lícitas, mas yo no me dejaré dominar de ninguna.»'}
+  {ref:'Romanos 4:20-21 RVR', text:'« Tampoco dudó, por incredulidad, de la promesa de Dios, sino que se fortaleció en fe, dando gloria a Dios, plenamente convencido de que era también poderoso para hacer todo lo que había prometido; »'},
 ]},
-
-{t:'flip', title:'PREGUNTAS', sequential:false, cols:2, 
+/*
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, 
     cards:[{image:'imagen_1.png',front:'',back:'¿Qué diferencia existe entre vivir bajo la religiosidad y experimentar una verdadera transformación?. Explica'},
-    {image:'imagen_1.png',front:'',back:'¿Cómo pueden llegar a dominarte las tradiciones familiares, las supersticiones o determinados hábitos? Explica'},]},
+    {image:'imagen_1.png',front:'',back:'¿Cómo pueden llegar a dominarte las tradiciones familiares, las supersticiones o determinados hábitos? Explica'},
+    {image:'imagen_1.png',front:'',back:'Comparte un testimonio de cómo la renovación de tu mente mediante la Palabra de Dios ha transformado alguna área de tu vida'}]},
+*/
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, look:'filas', 
+    cards:[{image:'imagen_1.png',front:'',back:'¿Qué significa vivir con expectativa y cómo puedes alimentarla? Explica'},
+    {image:'imagen_1.png',front:'',back:'¿Qué relación existe entre la fe, la paciencia y el gozo? Explica'},
+    {image:'imagen_1.png',front:'',back:'¿Qué estás esperando de Dios actualmente y qué testimonio de tu pasado te ayuda a mantener viva esa expectativa? Comparte'}], fx:'fundido'},
 
-{t:'declare', title:'', dark:true, text:'«SI NO CAMBIA MI MANERA DE PENSAR, NO CAMBIARÁ MI MANERA DE VIVIR. Disfruto de mi libertar en Cristo y no me dejaré dominar por ninguna cosa.»',
-    hi:['NO','MANERA','PENSAR','VIVIR', 'libertar', 'Cristo', 'dominar'], chips:[] },
+{t:'declare', title:'DECLARA', dark:false, text:'« LA FE HUELE A GOZO. VIVO CON LA EXPECTATIVA DE QUE DIOS PUEDE HACER ALGO BUENO»',
+    hi:['FE','GOZO','VIVO','EXPECTATIVA', 'DIOS', 'ALGO', 'BUENO'], chips:[] },
 
-{t:'fe', title:'3 .- LA RESPONSIABILIDAD Y EL DAR:', dark:true, text:'De recibir a ser de bendición', hi:['recibir','ser','bendición']},
+{t:'fe', title:'3 .- PERMANECER EL TIEMPO QUE SEA NECESARIO PRACTICANDO LOS PRINCIPIOS', dark:true, text:'', hi:['']},
 
-{t:'reading', ref:'EFESIOS 4:28', speak:'LEE EN VOZ ALTA'},
+{t:'reading', ref:'DANIEL 6:22', speak:'LEE EN VOZ ALTA'},
 
-{t:'verse', ref:'EFESIOS 4:28 RVR', text:'«El que hurtaba, no hurte más, sino trabaje, haciendo con sus manos lo que es bueno, para que tenga qué compartir con el que padece necesidad» '},
+{t:'verse', ref:'DANIEL 6:22 RVR', text:'« Mi Dios envió su ángel, el cual cerró la boca de los leones, para que no me hiciesen daño, porque ante él fui hallado inocente; y aun delante de ti, oh rey, yo no he hecho nada malo. » '},
 /*
 {t:'flip', title:'PREGUNTAS', sequential:false, cols:3, 
     cards:[{icon:'❓',front:'',back:'¿Qué relación existe entre la prosperidad, el trabajo y nuestra responsabilidad personal?. Explica'},
     {icon:'❓',front:'',back:'¿Cómo puedes pasar de una mentalidad centrada en recibir a una mentalidad centrada en dar? Comparte'},
     {icon:'❓',front:'',back:'¿Cómo puedes dar lo mejor de ti cuando acudes a tu célula, a las celebraciones o cuando te relacionas con otras personas? Explica'}]},
 */
-{t:'flip', title:'PREGUNTAS', sequential:false, cols:2, 
-    cards:[
-    {image:'imagen_1.png',front:'',back:'¿Cómo puedes pasar de una mentalidad centrada en recibir a una mentalidad centrada en dar? Comparte'},
-    {image:'imagen_1.png',front:'',back:'¿Cómo puedes dar lo mejor de ti cuando acudes a tu célula, a las celebraciones o cuando te relacionas con otras personas? Explica'}]},
 
-{t:'declare', title:'', dark:true, text:'«MI SITUACIÓN ACTUAL NO DETERMINA MI FUTURO. La bendición de Dios no sustituye mi responsabilidad; me capacita para desarrollarla»',
-  hi:['SITUACIÓN','FUTURO','bendición','responsabilidad', 'capacita', 'desarrollarla'], chips:[] },    
+{t:'flip', title:'PREGUNTAS', sequential:false, cols:3, look:'filas', 
+    cards:[{image:'imagen_1.png',front:'',back:'¿Qué significa permanecer haciendo lo mismo mientras esperamos una promesa de Dios? Explica'},
+    {image:'imagen_1.png',front:'',back:'¿Qué nos enseña el testimonio de nuestra pastora Kim acerca de sembrar con fe, paciencia y amor? Explica'},
+    {image:'imagen_1.png',front:'',back:' Al igual que la madre de nuestra pastora Kim, ¿qué puedes comenzar a sembrar hoy con fe, paciencia y amor? Comparte un testimonio perosnal de cómo has bendecido a alguien o de cómo alguien te ha bendecido'}], fx:'fundido'},
+
+{t:'declare', title:'DECLARA', dark:false,  text:'« MI EXPECTATIVA NO ES UNA ESPERA PASIVA. MIENTRAS ESPERO, SIGO CREYENDO, SEMBRANDO Y AMANDO »',
+  hi:['EXPECTATIVA','ESPERO','PASIVA','CREYENDO', 'SEMBRANDO', 'AMANDO'], chips:[] },    
 
  /* ━━ DIAPOSITIVA 16 · ASOCIACIÓN ━━
     AHORA:   Ejercicio de unir tocando concepto y definición.
@@ -689,7 +1020,7 @@ const SLIDES = [
         {t:'fe', title:'DECLARA', dark:true, text:`«Tu declaración».`, hi:['Creo','hablo','actúo']},
  */
 {t:'declare', title:'DECLARA', dark:true,
-  text:'«Soy hijo de Dios, renuevo mi mentalidad, rompo con la religiosidad y no me dejaré dominar por ninguna cosa, porque mi situación actual no determina mi futuro. Asumo mi responsabilidad, practico la Palabra y desarrollo mi capacidad de prosperar, dar, servir, alcanzar personas y multiplicarme, en el nombre de Jesús. Amén».',
+  text:'« Hoy decido vivir en fe, paciencia y amor. Tengo un espíritu superior. Mantengo mis convicciones, mi expectativa y mi gozo. Sigo creyendo, sembrando, sirviendo y amando. Mi fe produce fruto y mi amor alcanza vidas. En el nombre de Jesús, amén. ».',
   hi:[],
   chips:[]},
  /* ━━ DIAPOSITIVA 23 · OFRENDA ━━
@@ -727,7 +1058,10 @@ function pics(s,wide){const a=s.image;if(!Array.isArray(a))return `<img class="p
  return `<div class="gal g${l.length}${s.slideshow?' ss':''}${wide?' wide':''}" data-sec="${s.seconds||4}">${l.map((u,i)=>`<img src="${u}" alt=""${i===0?' class="on"':''} onerror="this.remove()">`).join('')}</div>`}
 setInterval(()=>document.querySelectorAll('.slide.on .gal.ss').forEach(g=>{g.__t=(g.__t||0)+1;if(g.__t>=+g.dataset.sec){g.__t=0;const im=[...g.children],k=Math.max(0,im.findIndex(x=>x.classList.contains('on')));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')}}),1000);
 const R={
- title:s=>`<div class="tcol"><div class="ic">${s.icon||''}</div><h1>${s.title}</h1><i class="bar"></i>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.text?`<p class="vtext">${s.text}</p>`:''}${s.items?`<div class="titems n${s.items.length}">${s.items.map((t,i)=>`<div class="ti${s.reveal?' rv':''}"><b>${t.icon||i+1}</b><span>${t.text||t}</span></div>`).join('')}</div>`:''}</div>${s.image?pics(s):''}`,
+ leer:s=>{let c=0;const t=String(s.text||''),w=t.split(/(\s+)/).map(x=>{const o=c;c+=x.length;return x===''||/^\s+$/.test(x)?x:`<span class="w" data-c="${o}">${x}</span>`}).join('');
+  return `${s.ref?`<h2>${s.ref}</h2>`:''}<blockquote class="leer-t" style="font-size:${t.length>300?2.3:t.length>190?2.8:3.4}cqw">${w}</blockquote><div class="vz" data-vz>🔊 Escuchar</div>`},
+ indice:s=>`<div class="idx"><h1>${INDICE.titulo}</h1><i class="bar"></i><div class="idxl${s.caps.length>4?' dos':''}">${s.caps.length?s.caps.map(c=>`<div class="cap${c.archivo?'':' pronto'}${c.ultimo&&INDICE.destacar!==false?' nuevo':''}" data-href="${c.archivo||''}" data-i="${c.i||0}"><b>${c.n}</b><div><small>${INDICE.palabra} ${c.n}${c.ultimo&&INDICE.destacar!==false?'<span class="nb">NUEVO</span>':''}</small><strong>${c.titulo}</strong>${c.sub?`<em>${c.sub}</em>`:''}</div><span class="dots"></span><u>${c.fecha||(c.archivo?'':'Próximamente')}</u></div>`).join(''):'<p class="sub">Añade capítulos en  const CAPITULOS</p>'}</div></div>`,
+ title:s=>`<div class="tcol"><div class="ic">${s.icon||''}</div><h1>${s.title}</h1><i class="bar"></i>${s.sub?`<p class="sub">${s.sub}</p>`:''}${s.text?`<p class="vtext">${s.text}</p>`:''}${s.items?`<div class="titems n${s.items.length} ${s.look||''}">${s.items.map((t,i)=>`<div class="ti${s.reveal?' rv':''}"><b>${t.icon||i+1}</b><span>${t.text||t}</span></div>`).join('')}</div>`:''}</div>${s.image?pics(s):''}`,
  verse:s=>{const vs=s.verses||[s],n=vs.length;return vs.map(v=>`<h2${n>1?` style="font-size:${n>2?2.6:3}cqw;margin-bottom:1cqw"`:''}>${v.ref}</h2><blockquote${n>1?` style="font-size:${n>2?2.1:2.5}cqw;padding:1.6cqw 3cqw;margin-bottom:2cqw"`:''}>${v.hide?hideW(v.text,v.hide):v.text}</blockquote>`).join('')+(vs.some(v=>v.hide)?`<div class="tools"><button onclick="hdAll(0)" title="Tapar">↺</button><button onclick="hdAll(1)" title="Mostrar">✓</button></div>`:'')},
  reading:s=>{const r=[].concat(s.ref);return `<h3>LECTURA BÍBLICA</h3>${r.map(x=>`<h1${r.length>1?` style="font-size:${r.length>2?4.6:5.6}cqw;margin:.8cqw 0"`:''}>${x}</h1>`).join('')}<i class="bar"></i>${s.speak?`<div class="pill">🔊 ${s.speak}</div>`:''}`},
  question:s=>`<div class="ic">${s.icon||''}</div><p class="q"${s.panels?' style="font-size:3.1cqw"':''}>${s.q}</p>${s.panels?`<div class="grid" style="grid-template-columns:repeat(${s.panels.length},1fr);width:86%;margin-top:3cqw">${s.panels.map(p=>`<div class="card${s.reveal?' rv':''}"><div class="ic">${p.icon||''}</div><div class="nm">${p.name}</div>${p.sub?`<p style="font-size:2.1cqw">${p.sub}</p>`:''}</div>`).join('')}</div>`:''}${s.badge?`<div class="pill">${s.badge}</div>`:''}`,
@@ -737,10 +1071,10 @@ const R={
  four:s=>`<p class="q">${s.q}</p><div class="grid g4" style="grid-template-columns:repeat(${s.items.length},1fr)">${s.items.map(i=>`<div class="card"><div class="ic">${i.icon}</div><b>${i.h}</b><p>${i.d}</p></div>`).join('')}</div><div class="pill">${s.badge}</div>`,
  invite:s=>`<div class="ic">${s.icon||''}</div><h1 style="font-size:5.2cqw;max-width:84cqw;line-height:1.2;letter-spacing:.1cqw">${s.title}</h1><i class="bar"></i><p class="sub" style="font-style:italic">${s.sub}</p><div class="pill">${s.badge}</div>`,
  link:s=>`<h2 class="at">${s.title}</h2><div class="lkw"><div class="lkl" style="grid-template-rows:repeat(${s.pairs.length},1fr)">${s.pairs.map((x,i)=>`<div class="lk" data-i="${i}">${x.n}</div>`).join('')}</div><div class="lkr" style="grid-template-rows:repeat(${s.pairs.length},1fr)">${s.order.map(i=>`<div class="lk" data-i="${i}">${s.pairs[i].d}</div>`).join('')}</div><svg class="lks"></svg></div><div class="tools"><button onclick="lkReset()" title="Reiniciar">↺</button><button onclick="lkReveal()" title="Mostrar respuestas">✓</button></div>`,
- flip:s=>{const n=s.cards.length,c=s.cols||(n<=4?2:3),r=Math.ceil(n/c);return `<h2 class="at">${s.title}</h2><div class="flipg" ${s.sequential?'data-seq="1" ':''}style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${s.cards.map((k,i)=>`<div class="fc${s.sequential&&i>0?' lock':''}"><div class="fi"><div class="ff${k.image?' ffimg':''}">${k.image?`<img src="${k.image}" alt="">`:(k.icon?`<small>${k.icon}</small>`:'')}${k.front}</div><div class="fb">${k.back}</div></div></div>`).join('')}</div><div class="tools"><button onclick="flipAll(0)" title="Tapar todas">↺</button><button onclick="flipAll(1)" title="Mostrar todas">✓</button></div>`},
+ flip:s=>{if(s.look==='filas')return `<h2 class="at">${s.title}</h2><div class="filas">${s.cards.map((c,i)=>`<div class="fila rv"><i>${i+1}</i><span>${c.back}</span></div>`).join('')}</div>`;const n=s.cards.length,c=s.cols||(n<=4?2:3),r=Math.ceil(n/c);return `<h2 class="at">${s.title}</h2><div class="flipg" ${s.sequential?'data-seq="1" ':''}style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${s.cards.map((k,i)=>`<div class="fc${s.sequential&&i>0?' lock':''}"><div class="fi"><div class="ff${k.image?' ffimg':''}">${k.image?`<img src="${k.image}" alt="">`:(k.icon?`<small>${k.icon}</small>`:'')}${k.front}</div><div class="fb">${k.back}</div></div></div>`).join('')}</div><div class="tools"><button onclick="flipAll(0)" title="Tapar todas">↺</button><button onclick="flipAll(1)" title="Mostrar todas">✓</button></div>`},
  steps:s=>`<h2 style="font-size:4cqw">${s.title}</h2><div class="stp">${s.items.map((t,i)=>`<div class="st"><i>${i+1}</i><span>${t}</span></div>`).join('')}</div>`,
  quiz:s=>`<h2 class="at" style="font-size:3.4cqw;max-width:86cqw">${s.q}</h2><div class="qz">${s.options.map((o,i)=>`<div class="qo" data-ok="${i===s.correct?1:0}"><b>${'ABCDEFGH'[i]}</b><span>${o}</span></div>`).join('')}</div>${s.note?`<p class="qn">${s.note}</p>`:''}<div class="tools"><button onclick="qzReset()" title="Reiniciar">↺</button></div>`,
- timer:s=>`<h2 style="font-size:4cqw">${s.title}</h2><div class="tm" data-s="${(s.minutes||0)*60+(s.seconds||0)}">${Math.floor(((s.minutes||0)*60+(s.seconds||0))/60)}:${String(((s.minutes||0)*60+(s.seconds||0))%60).padStart(2,'0')}</div><div class="pill tmb" style="cursor:pointer">▶ EMPEZAR</div>${s.text?`<p class="sub" style="margin-top:2cqw">${s.text}</p>`:''}`,
+ timer:s=>`<h2 style="font-size:4cqw">${s.title}</h2><div class="tm" data-s="${s.crono?0:(s.minutes||0)*60+(s.seconds||0)}"${s.crono?' data-up="1"':''}>${Math.floor(((s.minutes||0)*60+(s.seconds||0))/60)}:${String(((s.minutes||0)*60+(s.seconds||0))%60).padStart(2,'0')}</div><div class="pill tmb" style="cursor:pointer">▶ EMPEZAR</div>${s.text?`<p class="sub" style="margin-top:2cqw">${s.text}</p>`:''}`,
  image:s=>`${s.title?`<h2 style="font-size:3.6cqw;margin-bottom:1.4cqw">${s.title}</h2>`:''}${Array.isArray(s.img||s.image)?pics({image:s.img||s.image,slideshow:s.slideshow,seconds:s.seconds},1):`<img class="pic" style="width:auto;max-width:86cqw;max-height:${s.title?36:46}cqw;object-fit:contain" src="${s.img||s.image}" onerror="this.remove()">`}${s.caption?`<p class="sub" style="margin-top:1.4cqw">${s.caption}</p>`:''}`,
  big:s=>`<div class="big">${s.text}</div>`,
  fe:s=>`<h2>${s.title}</h2><p class="txt">${hi(s.text,s.hi)}</p>`,
@@ -804,17 +1138,235 @@ const FONDOS={
 function setFondo(el,n){const f=FONDOS[n]===undefined?FONDOS.circulos:FONDOS[n];el.classList.remove('nf','d2');if(!f){el.classList.add('nf');return}
  el.style.setProperty('--d1','url("data:image/svg+xml,'+encodeURIComponent(f[0])+'")');
  if(f[1]){el.style.setProperty('--d2','url("data:image/svg+xml,'+encodeURIComponent(f[1])+'")');el.classList.add('d2')}}
-SLIDES.forEach((s,i)=>{const e=document.createElement('section');e.className='slide'+(s.dark?' dark':'')+(['four','assoc','link','flip','quiz'].includes(s.t)?' tight':'')+(s.t==='title'&&(s.text||s.items)?' vt':'')+(s.image?((s.imagePos==='left'||s.imageStyle==='izquierda')?' withimg imgl':' withimg')+(s.imageStyle?' ph-'+s.imageStyle:''):'');e.innerHTML=R[s.t](s);setFondo(e,s.fondo||document.documentElement.dataset.fondo||'circulos');if(s.bgImage){const o=s.overlay===undefined?.5:s.overlay;e.classList.add('photo');e.style.backgroundImage=`linear-gradient(rgba(0,0,0,${o}),rgba(0,0,0,${o})),url("${s.bgImage}")`;e.style.backgroundSize='cover';e.style.backgroundPosition='center'}stage.appendChild(e)});
+(function(){const caps=[];SLIDES.forEach((s,i)=>{if(s.cap)caps.push({n:caps.length+1,titulo:s.cap,sub:s.capSub||'',i:i+1,p:i+2})});
+ if(!caps.length)return;let k=0,cf=null;SLIDES.forEach(s=>{if(s.cap){k++;cf=s.capFondo||null}s._cap=k;if(cf&&!s.fondo)s.fondo=cf});SLIDES.unshift({t:'indice',caps,_cap:0})})();
+SLIDES.forEach((s,i)=>{const e=document.createElement('section');e.className='slide'+(s.dark?' dark':'')+(['four','assoc','link','flip','quiz'].includes(s.t)?' tight':'')+(s.t==='title'&&(s.text||s.items)?' vt':'')+(s.image?((s.imagePos==='left'||s.imageStyle==='izquierda')?' withimg imgl':' withimg')+(s.imageStyle?' ph-'+s.imageStyle:''):'');e.innerHTML=R[s.t](s);if(s.leer&&s.t!=='leer')e.insertAdjacentHTML('beforeend','<div class="vz vzabs" data-vz>🔊 Leer en voz alta</div>');setFondo(e,s.fondo||document.documentElement.dataset.fondo||'circulos');if(s.bgImage){const o=s.overlay===undefined?.5:s.overlay;e.classList.add('photo');e.style.backgroundImage=`linear-gradient(rgba(0,0,0,${o}),rgba(0,0,0,${o})),url("${s.bgImage}")`;e.style.backgroundSize='cover';e.style.backgroundPosition='center'}stage.appendChild(e)});
 const els=[...stage.children];let cur=0;
-function show(n){cur=Math.max(0,Math.min(els.length-1,n));els.forEach((e,i)=>e.classList.toggle('on',i===cur));
+/* ═══ MODOS DE PRESENTACIÓN: motor (no hace falta tocarlo) ═══ */
+const MODOS=['normal','libro','tele','cine','rollo','viaje'];
+let MODO=(new URLSearchParams(location.search).get('modo')||document.documentElement.dataset.modo||'normal').toLowerCase();
+if(!MODOS.includes(MODO))MODO='normal';
+document.documentElement.classList.add('m-'+MODO);
+const TR={libro:{k:'turn',ms:950},tele:{k:'in',ms:700},cine:{k:'in',ms:1000},rollo:{k:'in',ms:1000},viaje:{k:'both',ms:850}};
+const CL=['keep','pg-out','pg-in','t-in','v-out','v-in','rev'];
+let trT=0,ready=false,INTRO=null,introBusy=false,chn=null;
+const nz=[];
+function mkNoise(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;nz.push(c);return c}
+setInterval(()=>{if(document.hidden)return;nz.forEach(c=>{if(!c.isConnected)return;const x=c.getContext('2d'),d=x.createImageData(c.width,c.height),b=d.data;for(let i=0;i<b.length;i+=4){const v=Math.random()*255|0;b[i]=b[i+1]=b[i+2]=v;b[i+3]=255}x.putImageData(d,0,0)})},90);
+function flash(){if(!chn)return;chn.style.transition='none';chn.style.opacity=.9;void chn.offsetWidth;chn.style.transition='opacity .6s ease-out';chn.style.opacity=0}
+function trans(o,n){const ef=SLIDES[n].efecto;if(MODO==='normal'||(ef&&ef!=='ninguno')){if(ready&&o!==n)fxTrans(o,n);return}const c=TR[MODO];if(!c||!ready||o===n)return;
+ clearTimeout(trT);els.forEach(e=>e.classList.remove(...CL));
+ const A=els[o],B=els[n],f=n>o;
+ if(c.k==='turn'){A.classList.add('keep');(f?A:B).classList.add(f?'pg-out':'pg-in')}
+ else if(c.k==='in'){A.classList.add('keep');B.classList.add('t-in');if(!f)B.classList.add('rev')}
+ else{A.classList.add('keep','v-out');B.classList.add('v-in');if(!f){A.classList.add('rev');B.classList.add('rev')}}
+ if(MODO==='tele')flash();
+ trT=setTimeout(()=>els.forEach(e=>e.classList.remove(...CL)),c.ms+60)}
+function cicloModo(){location.href=location.pathname+'?modo='+MODOS[(MODOS.indexOf(MODO)+1)%MODOS.length]}
+const escH=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function buildIntro(skip){
+ const T=escH(PORTADA.titulo),S=escH(PORTADA.sub||''),d=document.createElement('div');d.id='intro';d.className=MODO+(PORTADA.titulo.length<=9?' corto':'');
+ const hint={libro:'Toca para abrir el libro',tele:'Toca para encender la tele',cine:'Toca para empezar la película',rollo:'Toca para desenrollar'}[MODO];
+ const H={
+  libro:`<div class="bk"><div class="bk-f"><div class="bk-pages"></div><div class="bk-cover"><div class="bk-front"><div class="bk-frame"><div class="bk-orn">✝</div><h1>${T}</h1>${S?`<i></i><p>${S}</p>`:''}</div></div><div class="bk-back"></div></div></div></div>`,
+  tele:`<div class="tv"><div class="tv-ant"><i></i><i></i></div><div class="tv-body"><div class="tv-screen"></div><div class="tv-side"><span class="knob"></span><span class="knob"></span><div class="spk"></div></div></div><div class="tv-legs"><i></i><i></i></div></div>`,
+  cine:`<div class="ct-room"></div><div class="ct-t"><small>PRESENTA</small><h1>${T}</h1>${S?`<p>${S}</p>`:''}<b>✦</b></div><div class="ct-c ct-l"></div><div class="ct-c ct-r"></div><div class="ct-val"></div><div class="ct-ld"><div class="ld-s"></div><div class="ld-r"></div><b>3</b></div>`,
+  rollo:`<div class="rl"><div class="rl-strip"><div class="seal">✝</div><h1>${T}</h1></div><i class="rl-r rl-ra"></i><i class="rl-r rl-rb"></i></div>`
+ };
+ d.innerHTML=H[MODO]+(skip?'':`<div class="hint">${hint}</div>`);
+ if(MODO==='tele'){const sc=d.querySelector('.tv-screen'),c=mkNoise(80,45);sc.appendChild(c);sc.insertAdjacentHTML('beforeend',`<div class="tv-play"><div><b>▶</b><h1>${T}</h1><small>Sintonizar</small></div></div>`)}
+ if(MODO==='rollo'){if(skip)d.classList.add('open','done','static');else document.documentElement.classList.add('rl-on')}
+ return d}
+function initModo(skip){
+ if(MODO==='tele'||MODO==='cine'){chn=mkNoise(96,54);chn.id='chn';stage.appendChild(chn)}
+ if(MODO==='normal'||MODO==='viaje')return;
+ if(skip&&MODO!=='rollo')return;
+ const d=buildIntro(skip);document.body.appendChild(d);
+ if(skip)return;
+ INTRO=d;d.addEventListener('click',e=>{e.stopPropagation();entrar()})}
+function finIntro(){const m=MODO,d=INTRO;if(!d)return;txH.forEach(h=>h.go&&h.go());
+ if(m==='rollo'){d.classList.add('done');const s=d.querySelector('.rl-strip');if(s)s.remove();document.documentElement.classList.remove('rl-on','rl-open')}
+ else{d.classList.add('fade');setTimeout(()=>d.remove(),800);
+  if(m==='tele'||m==='cine'){const e=els[cur];e.classList.add('t-in');setTimeout(()=>e.classList.remove('t-in'),1100)}}
+ INTRO=null;introBusy=false}
+function entrar(){if(!INTRO||introBusy)return;introBusy=true;const m=MODO,d=INTRO;
+ if(m==='libro'){d.classList.add('open');setTimeout(finIntro,2100)}
+ else if(m==='tele'){
+  const sc=d.querySelector('.tv-screen'),tv=d.querySelector('.tv'),r=sc.getBoundingClientRect(),st=stage.getBoundingClientRect(),tr=tv.getBoundingClientRect();
+  const s=st.width/r.width,tx=st.left+st.width/2-(r.left+r.width/2),ty=st.top+st.height/2-(r.top+r.height/2);
+  d.classList.add('go');tv.style.transformOrigin=(r.left+r.width/2-tr.left)+'px '+(r.top+r.height/2-tr.top)+'px';
+  setTimeout(()=>{tv.style.transition='transform 1.6s cubic-bezier(.6,0,.25,1)';tv.style.transform=`translate(${tx}px,${ty}px) scale(${s})`},380);
+  setTimeout(finIntro,2250)}
+ else if(m==='cine'){
+  d.classList.add('open');const ld=d.querySelector('.ct-ld'),nb=ld.querySelector('b');
+  setTimeout(()=>{ld.style.display='grid';nb.textContent='3'},1300);setTimeout(()=>nb.textContent='2',1850);setTimeout(()=>nb.textContent='1',2400);
+  setTimeout(()=>{ld.style.transition='opacity .45s';ld.style.opacity=0},2950);setTimeout(finIntro,3400)}
+ else if(m==='rollo'){document.documentElement.classList.add('rl-open');d.classList.add('open');setTimeout(finIntro,1900)}}
+/* ═══════════════════════════════════════════════════════════════════════════
+   EFECTOS DE TRANSICIÓN  (se usan con data-modo="normal"; ver la explicación arriba del todo)
+   Cada efecto es UNA LÍNEA de esta tabla. Para quitar uno, bórrale la línea; para inventar otro, copia una y cámbiale los fotogramas.
+     ms     = duración en milisegundos          top = qué diapositiva va por encima ('A' la que se va, 'B' la que llega)
+     out    = cómo SE VA la diapositiva actual  in  = cómo LLEGA la nueva (si falta, es el out al revés)
+     split  = si lleva número (0.5), primero se va una y DESPUÉS llega la otra   persp = da perspectiva 3D
+     sl     = 'in' → solo anima la que llega (la otra queda debajo)   css = estilos fijos mientras dura el efecto
+   El parámetro f vale true al avanzar y false al retroceder (para que el efecto vaya al revés).
+   ═══════════════════════════════════════════════════════════════════════════ */
+const FX={
+ fundido :{ms:800, top:'B', sl:'in', in:()=>[{opacity:0,transform:'scale(1.05)'},{opacity:1,transform:'none'}], out:()=>[{opacity:1},{opacity:0,transform:'scale(.96)'}]},   // aparece suavemente
+ deslizar:{ms:750, top:'B', ease:'cubic-bezier(.6,0,.25,1)', out:f=>[{transform:'none',filter:'none'},{transform:`translateX(${f?-25:25}%)`,filter:'brightness(.55)'}], in:f=>[{transform:`translateX(${f?100:-100}%)`},{transform:'none'}]},   // la nueva empuja a la vieja
+ voltear :{ms:900, top:'A', split:.5, persp:1, out:()=>[{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-90deg)',filter:'brightness(.6)'}], in:()=>[{transform:'rotateY(90deg)',filter:'brightness(.6)'},{transform:'rotateY(0)',filter:'brightness(1)'}]},   // gira como una tarjeta
+ persianas:{ms:950, top:'A', sl:'out', css:{maskImage:'repeating-linear-gradient(90deg,#000 0,#000 calc(10% - var(--p)),transparent calc(10% - var(--p)),transparent 10%)',webkitMaskImage:'repeating-linear-gradient(90deg,#000 0,#000 calc(10% - var(--p)),transparent calc(10% - var(--p)),transparent 10%)'}, out:()=>[{'--p':'0%'},{'--p':'10%'}]},   // tiras verticales que se cierran
+ iris    :{ms:950, top:'A', sl:'out', out:()=>[{clipPath:'circle(85% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}]},   // círculo que se cierra al centro
+ glitch  :{ms:900, top:'B', split:.4, steps:1, out:()=>[{transform:'none',filter:'none',offset:0},{transform:'translateX(-2%)',filter:'hue-rotate(90deg) saturate(2.5)',offset:.2},{transform:'translateX(3%) skewX(3deg)',filter:'hue-rotate(-70deg) contrast(1.5)',clipPath:'inset(30% 0 35% 0)',offset:.45},{transform:'translateX(-3%)',filter:'hue-rotate(160deg)',clipPath:'inset(0 0 60% 0)',offset:.7},{opacity:0,offset:1}], in:()=>[{opacity:0,offset:0},{opacity:1,transform:'translateX(3%)',filter:'hue-rotate(120deg) contrast(1.6)',clipPath:'inset(10% 0 55% 0)',offset:.02},{transform:'translateX(-2%)',filter:'hue-rotate(-90deg)',clipPath:'inset(50% 0 10% 0)',offset:.25},{transform:'translateX(1.5%) skewX(-2deg)',filter:'saturate(2.5)',clipPath:'inset(0)',offset:.5},{transform:'translateX(-.8%)',filter:'hue-rotate(40deg)',offset:.75},{transform:'none',filter:'none',clipPath:'inset(0)',offset:1}]},   // fallo digital con colores
+ zoom    :{ms:850, top:'A', ease:'cubic-bezier(.5,0,.3,1)', out:()=>[{transform:'none',opacity:1,filter:'blur(0)'},{transform:'scale(1.6)',opacity:0,filter:'blur(12px)'}], in:()=>[{transform:'scale(.85)',opacity:0},{transform:'none',opacity:1}]},   // la anterior se acerca y se desvanece; la nueva llega desde lejos
+ cortina :{ms:850, top:'B', sl:'in', ease:'cubic-bezier(.6,0,.3,1)', in:f=>[{clipPath:f?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}], out:()=>[{opacity:1},{opacity:0}]},   // la nueva se descubre de izquierda a derecha
+ diagonal:{ms:900, top:'B', sl:'in', in:f=>[{clipPath:f?'polygon(0 0,0 0,0 0)':'polygon(100% 100%,100% 100%,100% 100%)'},{clipPath:f?'polygon(0 0,230% 0,0 230%)':'polygon(100% 100%,-130% 100%,100% -130%)'}], out:()=>[{opacity:1},{opacity:0}]},   // barrido en diagonal desde una esquina
+ caer    :{ms:950, top:'B', sl:'in', ease:'linear', in:()=>[{transform:'translateY(-105%)',easing:'cubic-bezier(.5,0,1,.6)',offset:0},{transform:'none',easing:'ease-out',offset:.55},{transform:'translateY(-5%)',easing:'ease-in',offset:.75},{transform:'none',easing:'ease-out',offset:.88},{transform:'translateY(-1.5%)',easing:'ease-in',offset:.95},{transform:'none',offset:1}], out:()=>[{opacity:1},{opacity:0,transform:'translateY(8%)'}]},   // cae desde arriba y rebota
+ giro    :{ms:900, top:'B', out:()=>[{transform:'none',opacity:1},{transform:'rotate(-14deg) scale(.55)',opacity:0}], in:()=>[{transform:'rotate(14deg) scale(.55)',opacity:0},{transform:'none',opacity:1}]},   // gira y se encoge, la nueva gira y crece
+ enfoque :{ms:900, top:'B', sl:'in', in:()=>[{filter:'blur(26px)',opacity:0,transform:'scale(1.06)'},{filter:'blur(0)',opacity:1,transform:'none'}], out:()=>[{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(14px)'}]},   // aparece desenfocada y se va enfocando
+ maquina :{ms:1100, top:'B', sl:'in', ease:'steps(26,end)', in:()=>[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}], out:()=>[{opacity:1},{opacity:0}]},   // se escribe a saltitos, de izquierda a derecha (máquina de escribir)
+ tiras   :{ms:950, top:'A', sl:'out', css:{maskImage:'repeating-linear-gradient(0deg,#000 0,#000 calc(10% - var(--p)),transparent calc(10% - var(--p)),transparent 10%)',webkitMaskImage:'repeating-linear-gradient(0deg,#000 0,#000 calc(10% - var(--p)),transparent calc(10% - var(--p)),transparent 10%)'}, out:()=>[{'--p':'0%'},{'--p':'10%'}]}   // tiras horizontales que se cierran
+ /* 'desintegrar' (polvo que se lleva el viento, tipo Marvel) y 'pixelar' (se deshace en cuadraditos) NO están en esta tabla porque se dibujan con partículas: mira la función dust() */
+};
+const EFECTOS=['ninguno','fundido','deslizar','voltear','persianas','tiras','iris','glitch','zoom','cortina','diagonal','caer','giro','enfoque','maquina','pixelar','desintegrar','aleatorio'];
+const DUST_MS={desintegrar:1900,pixelar:1200};
+const _qs=new URLSearchParams(location.search),_h=document.documentElement;
+let EFECTO=(_qs.get('efecto')||_h.dataset.efecto||'ninguno').toLowerCase();if(!EFECTOS.includes(EFECTO))EFECTO='ninguno';
+const EFECTO_ITEMS=(_h.dataset.efectoItems||'ninguno').toLowerCase();
+/* ── TEXTO QUE SE FORMA al llegar a cada diapositiva (pixelar | desintegrar | aleatorio | ninguno) ── */
+const TEXTO=(_qs.get('texto')||_h.dataset.texto||'ninguno').toLowerCase();
+const TXT_MS={pixelar:1000,desintegrar:1500};                                   // cuánto dura (solo pixelar y desintegrar; los demás usan la duración de su línea en  const FX)
+const TXT_DELAY={libro:380,tele:450,cine:550,rollo:550,viaje:350,normal:250};    // cuánto espera (para que antes se pase la página)
+const TXT_STAGGER=140;                                                           // milisegundos de diferencia entre un bloque de texto y el siguiente (sale uno tras otro)
+let txH=[];
+function textoLimpia(){txH.forEach(h=>h.cancel());txH=[]}
+function textoFx(n,o){textoLimpia();o=o||{};const nm0=SLIDES[n].texto||TEXTO;
+ if(nm0&&nm0!=='ninguno'){[...els[n].children].forEach((c,k)=>{if(c.classList.contains('vzabs')||c.offsetWidth*c.offsetHeight<600)return;
+  const nm=nm0==='aleatorio'?azar():nm0,h=fxIn(c,nm,{delay:(o.delay||0)+k*TXT_STAGGER,manual:!!o.manual,ms:TXT_MS[nm],clase:'fxc fxt'});if(h)txH.push(h)})}
+ /* ÍNDICE: el efecto va al ÚLTIMO capítulo (el nuevo) */
+ if(SLIDES[n].t==='indice'&&INDICE.efecto&&INDICE.efecto!=='ninguno'){const e=els[n].querySelector('.cap.nuevo');
+  if(e){const nm=INDICE.efecto==='aleatorio'?azar():INDICE.efecto,h=fxIn(e,nm,{delay:(o.delay||0)+350,manual:!!o.manual,ms:TXT_MS[nm],clase:'fxc fxt'});if(h)txH.push(h)}}}
+/* ── Entrada de la primera página al abrir un archivo desde otro (índice ↔ capítulo) ── */
+function entradaPagina(){const e=els[cur];
+ if(MODO==='libro'){e.style.transformOrigin='0 50%';e.animate([{transform:'rotateY(-108deg)',opacity:0,filter:'brightness(.5)'},{transform:'none',opacity:1,filter:'none'}],{duration:900,easing:'cubic-bezier(.3,.05,.45,1)'})}
+ else e.animate([{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'none'}],{duration:700})}
+/* ── Abrir un capítulo desde el índice: la página se pasa (o se funde) y se carga su archivo ── */
+let abriendo=false;
+function abrirCap(href){if(!href||abriendo)return;
+ if(/^(about|blob|data):/.test(location.protocol)){toast('Vista previa: descarga los archivos y ábrelos desde su carpeta para pasar de uno a otro');return}   // en una vista previa no se puede saltar a otro archivo
+ abriendo=true;const A=els[cur];A.style.zIndex=5;
+ const an=MODO==='libro'?A.animate([{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-108deg)',opacity:0,filter:'brightness(.5)'}],{duration:800,easing:'cubic-bezier(.55,.05,.3,1)',fill:'forwards'})
+  :A.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});
+ const ms=MODO==='libro'?780:450;
+ setTimeout(()=>{location.href=href+(href.includes('?')?'&':'?')+'desde=indice'},ms);
+ setTimeout(()=>{abriendo=false;an.cancel();A.style.zIndex='';toast('No puedo abrir «'+href+'». Comprueba que está en la MISMA carpeta que este archivo y que el nombre es idéntico')},ms+3500)}   // si la página sigue aquí, no se pudo abrir
+function azar(){const l=EFECTOS.filter(x=>x!=='ninguno'&&x!=='aleatorio');return l[Math.random()*l.length|0]}
+function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e.__t);e.__t=setTimeout(()=>e.classList.remove('on'),1800)}
+function ciclaEfecto(){EFECTO=EFECTOS[(EFECTOS.indexOf(EFECTO)+1)%EFECTOS.length];toast('Efecto: '+EFECTO+(MODO==='normal'?'':'  (se ve con data-modo="normal")'))}
+
+/* ── POLVO: el efecto de partículas. Sirve para una diapositiva entera o para CUALQUIER elemento ──
+   dust(elemento,{tipo:'desintegrar'|'pixelar', ms:1800, entra:false})
+     entra:false → el elemento SE DESHACE (desaparece)   ·   entra:true → el elemento SE FORMA (aparece)  */
+function dust(el,o){
+ o=Object.assign({tipo:'desintegrar',ms:1800,entra:false,delay:0,manual:false,clase:'fxc'},o||{});
+ const snap=o.tipo==='desintegrar',sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
+ const W=r.width||1,H=r.height||1,ox=r.left-sr.left,oy=r.top-sr.top,SW=sr.width,SH=sr.height;
+ const cell=Math.max(8,SW/96),cols=Math.max(4,Math.round(W/cell)),rows=Math.max(3,Math.round(H/cell)),N=cols*rows,cw=W/cols,ch=H/rows,k=SW/1280;
+ const rem=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),sz=new Float32Array(N),life=new Float32Array(N),cc=new Uint8Array(N);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const n=j*cols+i;
+  if(snap){rem[n]=(i/cols*.55+Math.random()*.45)*.62;vx[n]=(90+Math.random()*240)*k;vy[n]=(-30-Math.random()*220)*k;life[n]=.2+Math.random()*.18}   // barrido de izquierda a derecha, el polvo sube hacia la derecha
+  else{rem[n]=Math.random()*.8;vx[n]=(Math.random()-.5)*60*k;vy[n]=(Math.random()-.5)*60*k;life[n]=.12+Math.random()*.08}                            // cuadraditos en orden aleatorio
+  sz[n]=.55+Math.random()*.6;cc[n]=Math.random()*10|0}
+ const cs=getComputedStyle(el),rt=getComputedStyle(document.documentElement);
+ let bg=cs.backgroundColor;if(!bg||/rgba\(0, 0, 0, 0\)|transparent/.test(bg)){const sl=el.closest('.slide');bg=sl?getComputedStyle(sl).backgroundColor:'#999'}
+ const pal=[bg,bg,bg,bg,bg,bg,cs.color,cs.color,rt.getPropertyValue('--red').trim()||'#a33',rt.getPropertyValue('--gold').trim()||'#c90'];   // colores del polvo: el fondo, el texto, el color principal y el dorado
+ const mk=document.createElement('canvas');mk.width=cols;mk.height=rows;const mx=mk.getContext('2d'),md=mx.createImageData(cols,rows),bits=md.data;
+ const pc=document.createElement('canvas'),dp=Math.min(window.devicePixelRatio||1,1.25);pc.className=o.clase;pc.width=SW*dp;pc.height=SH*dp;const g=pc.getContext('2d');g.scale(dp,dp);stage.appendChild(pc);
+ el.classList.add('fx-dust');el.style.webkitMaskSize=el.style.maskSize='100% 100%';el.style.webkitMaskRepeat=el.style.maskRepeat='no-repeat';el.style.imageRendering='pixelated';
+ let t0=null,raf=0,done=false,go=!o.manual,held=false;
+ function frame(p){g.clearRect(0,0,SW,SH);
+  for(let n=0;n<N;n++){bits[n*4+3]=p<rem[n]?255:0;const a=p-rem[n];
+   if(a>=0&&a<life[n]){const f=a/life[n],s=a*o.ms/1000,x=ox+((n%cols)+.5)*cw+vx[n]*s,y=oy+(((n/cols)|0)+.5)*ch+vy[n]*s,z=Math.max(cw,ch)*sz[n]*(1-.55*f);
+    g.globalAlpha=1-f*f;g.fillStyle=pal[cc[n]];g.fillRect(x-z/2,y-z/2,z,z)}}
+  g.globalAlpha=1;mx.putImageData(md,0,0);el.style.webkitMaskImage=el.style.maskImage='url('+mk.toDataURL()+')'}
+ function limpia(){done=true;cancelAnimationFrame(raf);pc.remove();el.classList.remove('fx-dust');['webkitMaskImage','maskImage','webkitMaskSize','maskSize','webkitMaskRepeat','maskRepeat','imageRendering'].forEach(p=>el.style[p]='')}
+ function tick(ts){if(done)return;
+  if(go){if(t0===null)t0=ts;const e2=ts-t0-o.delay;
+   if(e2>=0){const t=Math.min(1,e2/o.ms);frame(o.entra?1-t:t);held=false;if(t<1)raf=requestAnimationFrame(tick);else{limpia();if(!o.entra&&o.ocultar)el.style.visibility='hidden';o.fin&&o.fin()}return}}
+  if(!held){frame(o.entra?1:0);held=true}raf=requestAnimationFrame(tick)}   // mientras espera, el elemento está oculto
+ frame(o.entra?1:0);held=true;raf=requestAnimationFrame(tick);
+ return {cancel:limpia,go(){go=true;t0=null}}}
+
+/* ── Efectos sobre CUALQUIER elemento (tarjetas, preguntas, textos…) desde JavaScript ──
+   fxOut(elemento,'desintegrar')   → el elemento se deshace y queda oculto
+   fxIn (elemento,'pixelar')       → el elemento (oculto) se forma
+   Nombres válidos: fundido, deslizar, voltear, persianas, iris, glitch, pixelar, desintegrar */
+function fxAplicaCss(el,d,on){if(!d.css)return;for(const p in d.css)el.style[p]=on?d.css[p]:''}
+function fxAnim(el,d,frames,opt){if(d.steps)frames=frames.map(x=>Object.assign({easing:'step-end'},x));return el.animate(frames,Object.assign({duration:d.ms,easing:d.ease||'ease-in-out'},opt))}
+function fxOut(el,nm,o){o=o||{};nm=nm==='aleatorio'?azar():(nm||EFECTO);
+ if(DUST_MS[nm])return dust(el,{tipo:nm,ms:o.ms||DUST_MS[nm],ocultar:true,fin:o.fin});
+ const d=FX[nm];if(!d)return null;fxAplicaCss(el,d,1);if(d.persp)el.parentNode.style.perspective=(el.offsetWidth*3)+'px';
+ const a=fxAnim(el,d,d.out(true),{duration:d.ms/(d.split?2:1),fill:'forwards'});
+ a.onfinish=()=>{el.style.visibility='hidden';a.cancel();fxAplicaCss(el,d,0);o.fin&&o.fin()};return a}
+function fxIn(el,nm,o){o=o||{};nm=nm==='aleatorio'?azar():(nm||EFECTO);el.style.visibility='';
+ if(DUST_MS[nm])return dust(el,{tipo:nm,ms:o.ms||DUST_MS[nm],entra:true,delay:o.delay||0,manual:!!o.manual,clase:o.clase||'fxc',fin:o.fin});
+ const d=FX[nm];if(!d)return null;fxAplicaCss(el,d,1);if(d.persp)el.parentNode.style.perspective=(el.offsetWidth*3)+'px';
+ const dur=o.ms||d.ms/(d.split?2:1),dl=o.delay||0;
+ const a=d.in?fxAnim(el,d,d.in(true),{duration:dur,fill:'both',delay:dl}):fxAnim(el,d,d.out(true),{duration:dur,fill:'both',direction:'reverse',delay:dl});
+ if(o.manual)a.pause();
+ const lim=()=>{fxAplicaCss(el,d,0);if(d.persp)el.parentNode.style.perspective=''};
+ a.onfinish=()=>{a.cancel();lim();o.fin&&o.fin()};
+ return {cancel(){a.cancel();lim()},go(){a.play()}}}   // devuelve un manejador: .cancel() lo para, .go() lo arranca si se pidió manual:true
+
+/* ── Cambio de diapositiva con efecto (solo con data-modo="normal") ── */
+let fxH=null;
+function fxLimpia(){if(fxH){fxH.cancel&&fxH.cancel();fxH=null}clearTimeout(trT);
+ els.forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.classList.remove(...CL);e.style.zIndex='';e.style.visibility='';['maskImage','webkitMaskImage'].forEach(p=>e.style[p]='')});
+ stage.style.perspective='';stage.querySelectorAll('.fxc:not(.fxt)').forEach(c=>c.remove())}
+function fxTrans(o,n){fxLimpia();let nm=SLIDES[n].efecto||EFECTO;if(nm==='aleatorio')nm=azar();if(nm==='ninguno')return;
+ const A=els[o],B=els[n],f=n>o;A.classList.add('keep');
+ if(DUST_MS[nm]){A.style.zIndex=5;fxH=dust(A,{tipo:nm,ms:DUST_MS[nm],fin:fxLimpia});return}                  // desintegrar / pixelar
+ const d=FX[nm];if(!d)return;
+ A.style.zIndex=d.top==='B'?3:5;B.style.zIndex=d.top==='B'?5:3;fxAplicaCss(A,d,1);if(d.persp)stage.style.perspective=(stage.clientWidth*1.5)+'px';
+ const sp=d.split||0,dA=d.ms*(sp||1),dB=d.ms*(sp?1-sp:1),ease=d.ease||'ease-in-out',m=x=>d.steps?x.map(y=>Object.assign({easing:'step-end'},y)):x;
+ if(d.out&&d.sl!=='in')A.animate(m(d.out(f)),{duration:dA,easing:d.steps?'linear':ease,fill:'forwards'});
+ if(d.sl!=='out'&&(d.in||d.out))B.animate(m(d.in?d.in(f):d.out(f)),{duration:dB,delay:d.ms*sp,easing:d.steps?'linear':ease,fill:'both',direction:d.in?'normal':'reverse'});
+ trT=setTimeout(fxLimpia,d.ms+80)}
+
+/* ═══ LEER EN VOZ ALTA (voz del navegador) ═══ */
+function vozElegida(){const v=speechSynthesis.getVoices();if(VOZ.nombre){const x=v.find(a=>a.name.includes(VOZ.nombre));if(x)return x}
+ const es=v.filter(a=>/^es/i.test(a.lang)),l=a=>a.lang.replace('_','-');
+ return es.find(a=>l(a)===VOZ.lang&&/natural|google|online/i.test(a.name))||es.find(a=>l(a)===VOZ.lang)||es.find(a=>/^es-(ES|MX|US|AR|CO)/i.test(l(a)))||es[0]||null}
+function leerTexto(s){if(typeof s.leer==='string')return s.leer;if(s.t==='leer')return s.text||'';if(s.t==='verse')return (s.verses||[s]).map(v=>v.ref+'. '+v.text).join(' ');return s.text||s.q||s.title||''}
+function leerChunks(t){const o=[],re=/[^.!?;\n]+[.!?;\n]*\s*/g;let m;while((m=re.exec(t)))o.push({s:m.index,t:m[0]});return o.length?o:[{s:0,t}]}
+let vzBtn=null,vzTok=0;
+function leerStop(){vzTok++;try{speechSynthesis.cancel()}catch(e){}
+ if(vzBtn){vzBtn.classList.remove('on');vzBtn.textContent=vzBtn.dataset.txt||'🔊 Escuchar';const sl=vzBtn.closest('.slide');sl&&sl.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));vzBtn=null}}
+function leerToggle(btn){
+ if(!('speechSynthesis' in window)){btn.textContent='🔇 Este navegador no tiene voz';return}
+ if(vzBtn===btn){leerStop();return}
+ leerStop();const sl=btn.closest('.slide'),s=SLIDES[els.indexOf(sl)],ch=leerChunks(leerTexto(s)),ws=[...sl.querySelectorAll('.leer-t .w')],tok=vzTok;let k=0;
+ vzBtn=btn;btn.dataset.txt=btn.textContent;btn.classList.add('on');btn.textContent='⏹ Parar';
+ const sig=()=>{if(tok!==vzTok)return;if(k>=ch.length){leerStop();return}
+  const c=ch[k++],u=new SpeechSynthesisUtterance(c.t),v=vozElegida();if(v){u.voice=v;u.lang=v.lang}else u.lang=VOZ.lang;
+  u.rate=s.velocidad||VOZ.rate;u.pitch=VOZ.pitch;
+  u.onboundary=e=>{if(e.name&&e.name!=='word')return;const ci=c.s+e.charIndex;let q=-1;for(let j=0;j<ws.length;j++){if(+ws[j].dataset.c<=ci)q=j;else break}ws.forEach((w,j)=>w.classList.toggle('on',j===q))};   // ilumina la palabra que se está leyendo
+  u.onend=sig;u.onerror=()=>{if(tok===vzTok)leerStop()};speechSynthesis.speak(u)};
+ sig()}
+function show(n){const old=cur;cur=Math.max(0,Math.min(els.length-1,n));els.forEach((e,i)=>e.classList.toggle('on',i===cur));
   document.body.classList.toggle('dark',!!SLIDES[cur].dark);document.documentElement.style.background=getComputedStyle(document.documentElement).getPropertyValue(SLIDES[cur].dark?'--deep':'--cream');
-  document.getElementById('cnt').textContent=(cur+1)+' / '+els.length;history.replaceState(null,'','#'+(cur+1));setTimeout(()=>document.querySelectorAll('.lkw').forEach(lkDraw),60)}
-function go(d){const sec=els[cur];
- if(d>0){const n=sec.querySelector('.st:not(.show),.rv:not(.show)');if(n){n.classList.add('show');return}}   // tipo "steps": cada avance muestra el siguiente punto
+  document.getElementById('cnt').textContent=(SLIDES[cur]._cap?INDICE.palabra+' '+SLIDES[cur]._cap+' · ':'')+(cur+1)+' / '+els.length;try{history.replaceState(null,'','#'+(cur+1))}catch(e){}setTimeout(()=>document.querySelectorAll('.lkw').forEach(lkDraw),60);if(old!==cur)leerStop();trans(old,cur);if(ready&&old!==cur)textoFx(cur,{delay:TXT_DELAY[MODO]||250})}
+function go(d){if(INTRO){entrar();return}const sec=els[cur];
+ if(d>0){const n=sec.querySelector('.st:not(.show),.rv:not(.show)');if(n){const nm=SLIDES[cur].fx||EFECTO_ITEMS;if(nm&&nm!=='ninguno')fxIn(n,nm);n.classList.add('show');return}}   // tipo "steps": cada avance muestra el siguiente punto
  else{const v=[...sec.querySelectorAll('.st.show,.rv.show')];if(v.length){v[v.length-1].classList.remove('show');return}}
  show(cur+d)}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 addEventListener('keydown',e=>{
+ if(e.key==='m'||e.key==='M'){cicloModo();return}
+ if(INTRO&&e.key!=='f'&&e.key!=='F'){e.preventDefault();entrar();return}
+ if(e.key==='e'||e.key==='E'){ciclaEfecto();return}
+ if(e.key==='i'||e.key==='I'){if(VOLVER)location.href=VOLVER;return}                  // volver al índice
+ if(e.key==='l'||e.key==='L'){const b=els[cur].querySelector('[data-vz]');if(b)leerToggle(b);return}
  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}
  else if(e.key==='Home')show(0);else if(e.key==='End')show(els.length-1);
@@ -831,7 +1383,7 @@ function tmToggle(b){const d=b.closest('.slide').querySelector('.tm');
  if(d.__i){clearInterval(d.__i);d.__i=0;b.textContent='▶ SEGUIR';return}
  if(d.__r===undefined||d.__r<=0)d.__r=+d.dataset.s;
  b.textContent='⏸ PAUSA';d.classList.remove('end');
- d.__i=setInterval(()=>{d.__r--;d.textContent=tmFmt(Math.max(0,d.__r));if(d.__r<=0){clearInterval(d.__i);d.__i=0;b.textContent='↺ OTRA VEZ';d.classList.add('end');tmBeep()}},1000)}
+ d.__i=setInterval(()=>{if(d.dataset.up){d.__r++;d.textContent=tmFmt(d.__r);return}d.__r--;d.textContent=tmFmt(Math.max(0,d.__r));if(d.__r<=0){clearInterval(d.__i);d.__i=0;b.textContent='↺ OTRA VEZ';d.classList.add('end');tmBeep()}},1000)}
 function tmReset(d){clearInterval(d.__i);d.__i=0;d.__r=+d.dataset.s;d.textContent=tmFmt(d.__r);d.classList.remove('end');d.parentNode.querySelector('.tmb').textContent='▶ EMPEZAR'}
 function lkDraw(w){const svg=w.querySelector('.lks');if(!svg)return;const r=w.getBoundingClientRect();if(!r.width)return;const sw=r.width*.007,hh=r.width*.022;let o='';
  (w.__c||[]).forEach(i=>{const a=w.querySelector('.lkl .lk[data-i="'+i+'"]').getBoundingClientRect(),b=w.querySelector('.lkr .lk[data-i="'+i+'"]').getBoundingClientRect();
@@ -872,9 +1424,15 @@ stage.addEventListener('click',e=>{
   prev.classList.remove('sel');
   if(prev.dataset.i===c.dataset.i){mDone(prev);mDone(c)}else[prev,c].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),450)});
   return}
+ const vzb=e.target.closest('[data-vz]');if(vzb){leerToggle(vzb);return}                      // leer en voz alta
+ const cp=e.target.closest('.cap');if(cp){if(cp.classList.contains('pronto'))return;if(cp.dataset.href)abrirCap(cp.dataset.href);else show(+cp.dataset.i);return}                            // capítulo del índice
  if(e.target.closest('.tools'))return;
 const r=stage.getBoundingClientRect();go(e.clientX<r.left+r.width*.3?-1:1)});
-show((parseInt(location.hash.slice(1))||1)-1);
+const HH=parseInt(location.hash.slice(1))||0,H0=HH||((typeof INICIO!=='undefined'?INICIO:0)+1);show(H0-1);ready=true;   // el índice se abre en la página del último capítulo
+initModo(!PORTADA.mostrar||_qs.has('indice')||_qs.has('desde')||HH>1);        // la portada solo sale en el archivo global y la primera vez
+if(INTRO)textoFx(cur,{manual:true});else textoFx(cur,{delay:400});            // el texto de la primera página se forma al abrirse la portada
+if(_qs.has('indice')||_qs.has('desde'))entradaPagina();
+if(els.length===1){document.getElementById('cnt').style.display='none';document.querySelectorAll('#ui button').forEach(b=>{if(!/fs\(/.test(b.getAttribute('onclick')))b.style.display='none'})}
 
 /* ---------- Descargar como PowerPoint (.pptx) con los mismos textos ---------- */
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
